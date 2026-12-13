@@ -1,0 +1,10 @@
+# Guidelines
+
+- `docs/vision.md` states the intent, scope and principles of this project. Treat it as the source of truth.
+- `docs/requirements.md` holds the requirements.
+- `docs/project-handoff-document.md` is the original idea of this project. Use it only for context.
+- Architecture Decision Records (ADR) goes in `docs/architecture/decisions/`.
+- Capture any Architecture Decision as ADR using the skill `.claude/skills/adr`.
+- We are using OpenSpec spec driven development
+- Confirm the commit message before committing the code
+- Follow Conventional Commits
