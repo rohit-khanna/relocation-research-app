@@ -4,12 +4,9 @@ See `vision.md` for intent and scope.
 
 <!--
 HOW TO USE THIS DOC
-- Requirements say WHAT the system must do and HOW WELL. Not HOW it is built.
-  "Report loads in under 1 s" is a requirement. "Use Redis" is a design decision (goes in an ADR).
-- Every requirement should be testable. If you cannot write a test or a measurement
-  for it, rewrite it.
-- Give each requirement an ID (e.g. UC-1, NFR-3, GOV-2). Design docs, ADRs, OpenSpec
-  specs and tests can then point back to it.
+- Requirements say WHAT the system must do and HOW WELL. Not HOW it is built. "Report loads in under 1 s" is a requirement. "Use Redis" is a design decision (goes in an ADR).
+- Every requirement should be testable. If you cannot write a test or a measurement for it, rewrite it.
+- Give each requirement an ID (e.g. UC-1, NFR-3, GOV-2). Design docs, ADRs, OpenSpec specs and tests can then point back to it.
 - Use MUST / SHOULD / MAY to show priority.
 - Write numbers, not adjectives. "Fast", "reliable", "scalable" are not requirements.
 - Delete these comments once a section is filled in.
@@ -27,8 +24,7 @@ Leave the research with a shortlist of areas that are safe, have a primary schoo
 
 #### Filters (must pass)
 
-- Commute to Canary Wharf: 60 min max. Hybrid, ~3 days/week [guess].
-  Times are approximate: measured from the centre of the area to the hub, not door to door (ADR02).
+- Commute to Canary Wharf: 60 min max. Hybrid, ~3 days/week [guess]. Times are approximate: measured from the centre of the area to the hub, not door to door (ADR02).
 - Rent: about £2,200/month for a 2-bed flat or house.
 
 #### Priorities
@@ -153,9 +149,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
   4. Opens an area's report (UC-3).
 - **Alternate / error flows:**
   - No areas match: show which filter removed the most areas, so the user can relax it.
-  - An area has no data for a filtered factor: show it by default, marked for example
-    "Crime data not available". Show a count of such areas per factor. A toggle "Hide
-    areas with missing data", off by default, removes them (ADR04).
+  - An area has no data for a filtered factor: show it by default, marked for example "Crime data not available". Show a count of such areas per factor. A toggle "Hide areas with missing data", off by default, removes them (ADR04).
   - Office is not near a hub: user picks the nearest hub, and the time is labelled as approximate (ADR02).
   - A factor's data is stale: still filter on it, and show the "as of" date.
 - **Result:** A shortlist of areas that pass every filter, each value with its source and date.
@@ -229,8 +223,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 ## MVP scope
 
 <!--
-The smallest version that proves the idea and the design. Be explicit about
-what is IN and what is OUT. Out-of-scope lists prevent scope creep.
+The smallest version that proves the idea and the design. Be explicit about what is IN and what is OUT. Out-of-scope lists prevent scope creep.
 -->
 
 The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
@@ -240,13 +233,11 @@ The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
 - Use cases UC-1 to UC-6.
 - Search by postcode, and threshold filters with no ranking (ADR01).
 - Commute times to fixed hubs, precomputed (ADR02).
-- 7 factors (see Factors), with source, "as of" date and area level on every value.
-  Flood risk is post-MVP.
+- 7 factors (see Factors), with source, "as of" date and area level on every value. Flood risk is post-MVP.
 - "Not available" shown when data is missing.
 - Rentals only.
 - Reports open without login, on laptop and phone.
-- Governance rules per jurisdiction, failing closed, tested with the synthetic
-  jurisdictions (test-minimal, test-strict, test-missing).
+- Governance rules per jurisdiction, failing closed, tested with the synthetic jurisdictions (test-minimal, test-strict, test-missing).
 - Links out to rental sites and community groups. No scraping.
 
 #### Out
@@ -258,10 +249,8 @@ The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
 - Demographic data, and any scoring of politics or religion.
 - Canada and India.
 - "Notify me" email signup. It brings in personal data handling.
-- Nursery and childcare as a factor. Known gap: Arjun's childcare need for his
-  2-year-old is not covered.
-- Flood risk (post-MVP). Lowest priority for Kunal. Includes the open question of
-  surface water flooding.
+- Nursery and childcare as a factor. Known gap: Arjun's childcare need for his 2-year-old is not covered.
+- Flood risk (post-MVP). Lowest priority for Kunal. Includes the open question of surface water flooding.
 
 ### Cities
 
@@ -285,8 +274,7 @@ Which cities, in what order, and what "done" means for each city.
 #### 2. Dallas-Fort Worth (US)
 
 - **Purpose:** test the country-adapter design, not to serve a persona (no DFW persona yet).
-- **Area covered:** later (which counties, for example the core four: Dallas,
-  Tarrant, Collin, Denton). Unit of area: census tract.
+- **Area covered:** later (which counties, for example the core four: Dallas, Tarrant, Collin, Denton). Unit of area: census tract.
 - **Hubs:** to decide.
 - **Done when:**
   - The same factors as London are shown, or "not available" where no US source exists.
@@ -296,14 +284,10 @@ Which cities, in what order, and what "done" means for each city.
 
 ### Factors
 
-8 factors: safety, schools, rent, air quality, flood risk, commute, groceries and
-amenities, parks. Flood risk is post-MVP, so the MVP has 7.
+8 factors: safety, schools, rent, air quality, flood risk, commute, groceries and amenities, parks. Flood risk is post-MVP, so the MVP has 7.
 
-- Schools is one category. Each school is shown with its phase (for example primary,
-  secondary).
-- Sources below are from the London data spike (first pass, desk research on
-  2026-12-14). "(to confirm)" means the source page was not checked directly.
-  Links are in `references.md`. US sources: later (DFW spike).
+- Schools is one category. Each school is shown with its phase (for example primary, secondary).
+- Sources below are from the London data spike (first pass, desk research on 2026-12-14). "(to confirm)" means the source page was not checked directly. Links are in `references.md`. US sources: later (DFW spike).
 
 | Factor                  | Unit of area                               | Source (UK)                                                                                          | Update frequency                                           | Licence                         |
 | ----------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------- |
@@ -318,60 +302,38 @@ amenities, parks. Flood risk is post-MVP, so the MVP has 7.
 
 #### Spike findings
 
-- **Rent is only available per borough, not per LSOA.** ONS PIPR gives borough
-  level by bedrooms. Postcode district data exists only as ad hoc ONS releases. The
-  rent filter uses the borough average (ADR05).
-- **Schools have no single Ofsted grade any more.** Since 10 November 2025 Ofsted
-  grades up to 8 areas on a 5-point scale, and safeguarding as met / not met.
-  Decided: for each school nearby, show its phase, safeguarding (met / not met), the
-  main new judgements (inclusion, curriculum and teaching, leadership and governance),
-  the inspection date and a link to the full Ofsted report. Data comes directly from
-  the official Ofsted and GIAS files, not a third-party API. New and old (single
-  grade) judgements are never combined or ranked as one scale (ADR01).
-- **Crime data is not official statistics.** data.police.uk says the figures are an
-  indication only. The report should say so.
-- **Groceries and amenities use Overture Maps (ADR06).** OpenStreetMap was rejected
-  for its share-alike licence (ODbL), Geolytix for its unclear licence. ONS supermarket
-  counts per MSOA are kept as a one-off quality check.
-- **Air quality is modelled, not measured, and updates only every few years.** The
-  "as of" date will often be 2 to 4 years old.
-- **Postcode lookup (UC-2):** ONS Postcode Directory / National Statistics Postcode
-  Lookup, quarterly. It includes Royal Mail and OS rights, so the licence must be
-  checked.
+- **Rent is only available per borough, not per LSOA.** ONS PIPR gives borough level by bedrooms. Postcode district data exists only as ad hoc ONS releases. The rent filter uses the borough average (ADR05).
+- **Schools have no single Ofsted grade any more.** Since 10 November 2025 Ofsted grades up to 8 areas on a 5-point scale, and safeguarding as met / not met. Decided: for each school nearby, show its phase, safeguarding (met / not met), the main new judgements (inclusion, curriculum and teaching, leadership and governance), the inspection date and a link to the full Ofsted report. Data comes directly from the official Ofsted and GIAS files, not a third-party API. New and old (single grade) judgements are never combined or ranked as one scale (ADR01).
+- **Crime data is not official statistics.** data.police.uk says the figures are an indication only. The report should say so.
+- **Groceries and amenities use Overture Maps (ADR06).** OpenStreetMap was rejected for its share-alike licence (ODbL), Geolytix for its unclear licence. ONS supermarket counts per MSOA are kept as a one-off quality check.
+- **Air quality is modelled, not measured, and updates only every few years.** The "as of" date will often be 2 to 4 years old.
+- **Postcode lookup (UC-2):** ONS Postcode Directory / National Statistics Postcode Lookup, quarterly. It includes Royal Mail and OS rights, so the licence must be checked.
 
 ## Non-functional requirements
 
 <!--
-How WELL the system must work. Each one needs a number, a condition and a way to
-measure it. Format:
+How WELL the system must work. Each one needs a number, a condition and a way to measure it. Format:
   NFR-1: <metric> MUST be <target> under <condition>, measured by <how>.
-Example (generic): "NFR-1: p95 search response time MUST be under 500 ms at
-50 requests/second, measured by k6 at the edge."
-Tip: give separate targets for L1 (always-on, free tier) and L3 (campaign) where
-they differ.
+Example (generic): "NFR-1: p95 search response time MUST be under 500 ms at 50 requests/second, measured by k6 at the edge."
+Tip: give separate targets for L1 (always-on, free tier) and L3 (campaign) where they differ.
 -->
 
 ### Latency
 
 <!--
-Use percentiles (p50, p95, p99), not averages. Say which request (search, report,
-compare) and whether it is a cache hit or miss.
+Use percentiles (p50, p95, p99), not averages. Say which request (search, report, compare) and whether it is a cache hit or miss.
 -->
 
 ### Data freshness
 
 <!--
-How old data may be before it counts as stale, per factor. Crime may update monthly,
-school ratings yearly. Say what the user sees when data is stale (e.g. "as of" date).
-This becomes your data-freshness SLO.
+How old data may be before it counts as stale, per factor. Crime may update monthly, school ratings yearly. Say what the user sees when data is stale (e.g. "as of" date). This becomes your data-freshness SLO.
 -->
 
 ### Availability
 
 <!--
-Target uptime as a percentage over a period (e.g. 99% per month), and what counts as
-"down". Also say what must still work when an upstream source is down
-(e.g. serve last known data with its date).
+Target uptime as a percentage over a period (e.g. 99% per month), and what counts as "down". Also say what must still work when an upstream source is down (e.g. serve last known data with its date).
 -->
 
 ### Capacity estimates
@@ -380,8 +342,7 @@ Target uptime as a percentage over a period (e.g. 99% per month), and what count
 Back-of-envelope numbers. Show your working so a reviewer can check it.
 - Users: daily active users, peak requests per second (and the x100 design target).
 - Read/write ratio.
-- Data volume: number of areas x factors x history, size per row, total GB per city.
-  Check this against the 500 MB Supabase Free limit.
+- Data volume: number of areas x factors x history, size per row, total GB per city. Check this against the 500 MB Supabase Free limit.
 - Upstream calls: requests per day to each source, against their rate limits.
 These numbers set the load targets for the L3 evidence campaign.
 -->
@@ -389,13 +350,7 @@ These numbers set the load targets for the L3 evidence campaign.
 ## Governance requirements
 
 <!--
-The core of this project. Write each rule as a testable statement with an ID.
-Example format: "GOV-1: A response for a US property MUST NOT contain any field
-tagged 'demographic'."
-Remember the two jurisdictions: the PROPERTY decides display; the USER decides
-personal-data handling. And fail closed when rules are missing.
-Include the synthetic test jurisdictions (test-minimal, test-strict, test-missing)
-and what each must prove.
+The core of this project. Write each rule as a testable statement with an ID. Example format: "GOV-1: A response for a US property MUST NOT contain any field tagged 'demographic'." Remember the two jurisdictions: the PROPERTY decides display; the USER decides personal-data handling. And fail closed when rules are missing. Include the synthetic test jurisdictions (test-minimal, test-strict, test-missing) and what each must prove.
 -->
 
 ### What data can be shown
@@ -407,30 +362,23 @@ Which data categories are allowed or banned, per jurisdiction.
 ### How data is shown
 
 <!--
-Display rules: required disclaimers, raw figures vs scores, rounding, source and
-date labels, "not available" wording.
+Display rules: required disclaimers, raw figures vs scores, rounding, source and date labels, "not available" wording.
 -->
 
 ### Data licence terms
 
 <!--
-For each source: licence name, required attribution text, commercial use allowed or
-not, caching/storage limits. A field whose licence is unknown should not be shown
-(fail closed).
+For each source: licence name, required attribution text, commercial use allowed or not, caching/storage limits. A field whose licence is unknown should not be shown (fail closed).
 -->
 
 ### Personal data handling
 
 <!--
-What personal data you collect (e.g. email for "notify me", analytics, IP in logs),
-why, how long you keep it, and the user's rights (access, delete). Which law applies
-depends on the USER's location (e.g. UK GDPR, Texas TDPSA).
+What personal data you collect (e.g. email for "notify me", analytics, IP in logs), why, how long you keep it, and the user's rights (access, delete). Which law applies depends on the USER's location (e.g. UK GDPR, Texas TDPSA).
 -->
 
 ## Open questions
 
 <!--
-Things you have not decided yet. For each: the question, the options, and who or
-what will decide it (an ADR, a spike, more data). Moving items out of this list is
-progress.
+Things you have not decided yet. For each: the question, the options, and who or what will decide it (an ADR, a spike, more data). Moving items out of this list is progress.
 -->
