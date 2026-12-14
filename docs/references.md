@@ -47,7 +47,8 @@
 # References
 
 - [LSOA Atlas Greater London Authority](https://data.london.gov.uk/dataset/lsoa-atlas-2n8zy)
-- [TfL API documentation](https://tfl.gov.uk/info-for/open-data-users/api-documentation): routing source for commute times (ADR02). The page blocks automated fetches; licence, attribution and storage terms not yet checked.
+- [TfL API documentation](https://tfl.gov.uk/info-for/open-data-users/api-documentation): routing source for commute times (ADR02).
+- [TfL Transport Data Service terms](https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service): licence based on OGL v2.0, attribution lines, 500 calls per minute per feed; read in a browser on 2026-12-14 because the page blocks automated fetches (Commute, ADR02).
 - [TfL API portal FAQ](https://api-portal.tfl.gov.uk/faq): register and send `app_key` on each request; free plan of 500 requests per minute; accounts with no request in a year are deleted (Commute, ADR02).
 
 ## London data spike (2026-12-14)

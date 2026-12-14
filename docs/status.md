@@ -5,12 +5,11 @@ Tracks pending work on the project docs. Move items to Done as they land.
 ## Spikes
 - [ ] Overture Maps: choose the confidence threshold, map the 6 amenity types to Overture categories, confirm the release frequency, and compare supermarket counts per MSOA with ONS once (ADR06).
 - [ ] Check NHS data as an official source or check for GP surgeries, pharmacies and hospitals.
-- [ ] London data spike, follow-up: open each source page and confirm every "(to confirm)" in the Factors table, mainly licences.
+- [ ] London data spike, follow-up: all MVP licences are confirmed. Still "(to confirm)" in the Factors table: Overture release frequency (part of the Overture spike) and flood risk details (post-MVP).
 - [ ] Later: check each factor exists per census tract in DFW.
 - [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
 
 ## Open questions
-- [ ] TfL transport data terms (tfl.gov.uk/corporate/terms-and-conditions/transport-data-service): check the licence, attribution wording, and whether stored travel times can be shown in a public app. Open it in a browser; it blocks automated fetches. Key and rate limit are done (500 requests per minute, `app_key`).
 - [ ] Do Montessori and early years settings count as schools? This overlaps with the removed nursery factor.
 - [ ] Universities: which source, later.
 - [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
@@ -26,6 +25,8 @@ Tracks pending work on the project docs. Move items to Done as they land.
 - [ ] Ofsted inspection outcomes for schools. Fields to show are already decided (requirements.md, Spike findings).
 
 ## Done
+- [x] TfL licence checked: based on OGL v2.0, stored travel times allowed, attribution and 500 calls per minute (requirements.md, Spike findings).
+- [x] Licences confirmed for Rent (PIPR), postcode lookup and Air quality (LAEI).
 - [x] ADR07: Overture Places for parks. Ofsted moved to post-MVP. The 7 MVP factors now use 6 sources.
 - [x] Schools licence confirmed: GIAS and Ofsted, OGL v3.0.
 - [x] Flood risk moved to post-MVP. MVP has 7 factors.
