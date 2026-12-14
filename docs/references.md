@@ -14,6 +14,7 @@
 - `GLA`: Greater London Authority
 - `GOV`: Governance requirement (ID prefix in requirements.md)
 - `ID`: Identifier
+- `IP`: Internet Protocol (IP address)
 - `KB` / `MB`: Kilobyte / Megabyte
 - `L1`: always-on mode, cheap and small (see vision.md)
 - `L3`: short-lived scaled-up evidence campaign mode (see vision.md)
@@ -44,6 +45,7 @@
 - `UC`: Use Case
 - `UK`: United Kingdom
 - `US`: United States
+- `YAML`: YAML Ain't Markup Language (a config file format)
 - `ZIP`: Zone Improvement Plan (US postcode)
 
 # References

@@ -31,6 +31,7 @@ Most of the time the decision was discussed earlier in the conversation. Pull th
 - If the decision itself is unclear, ask the user one short question before writing.
 - Do not invent alternatives, reasons or consequences that were not discussed. If a section has nothing real to say, write a short honest line such as "No other options were considered." An ADR with made-up reasoning is worse than a short one.
 - Use the project's real names (libraries, services, folders) as they appear in the code or conversation.
+- Always check whether the decision has a flow, such as a request path, a batch job or an import pipeline, that a diagram would make easier for human reviewers. If it does, add a short Mermaid diagram under a `### Flow` heading at the end of the Decision section. If it does not, skip the diagram.
 
 ## Status
 
