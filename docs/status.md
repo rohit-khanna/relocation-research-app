@@ -3,13 +3,13 @@
 Tracks pending work by phase. Move items to Done as they land.
 
 ## 1. Requirements (now)
-- [ ] Governance: what data can be shown, how data is shown, data licence terms, personal data handling
 - [ ] Open questions section in requirements.md
 - [ ] Remove template comments from filled sections.
 - [ ] Do Montessori and early years settings count as schools? This overlaps with the removed nursery factor.
 - [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
 
 ## 2. Design
+- [ ] Overture Maps: confirm the exact attribution text to show (GOV-13).
 - [ ] Area report: store a ready-made report per area, or build it on each request from stored factor values.
 - [ ] Caching strategy for search results: where the cache lives, the TTL (Time To Live), clearing the cache after each import, and caching "no areas found" as a valid response (negative caching).
 
@@ -18,6 +18,7 @@ Tracks pending work by phase. Move items to Done as they land.
 - [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
 
 ## 4. Later (post-MVP)
+- [ ] "Notify me" email signup: consent checkbox, double opt-in, unsubscribe link, retention limit, data requests, email service agreement, spam protection.
 - [ ] Flood risk factor: include surface water risk as well as rivers and sea?
 - [ ] Ofsted inspection outcomes for schools. Fields to show are already decided (requirements.md, Spike findings).
 - [ ] Universities: which source.
@@ -25,6 +26,7 @@ Tracks pending work by phase. Move items to Done as they land.
 - [ ] DFW: check each factor exists per census tract.
 
 ## Done
+- [x] Governance requirements GOV-1 to GOV-20: basic model, what data can be shown, how data is shown, licence terms, personal data handling.
 - [x] Non-functional requirements NFR-1 to NFR-9: latency, data freshness, availability, capacity.
 - [x] TfL licence checked: based on OGL v2.0, stored travel times allowed, attribution and 500 calls per minute (requirements.md, Spike findings).
 - [x] Licences confirmed for Rent (PIPR), postcode lookup and Air quality (LAEI).

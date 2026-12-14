@@ -405,33 +405,82 @@ Check: London must fit in the 500 MB limit of Supabase Free. Sizes are rough est
 
 ## Governance requirements
 
-<!--
-The core of this project. Write each rule as a testable statement with an ID. Example format: "GOV-1: A response for a US property MUST NOT contain any field tagged 'demographic'." Remember the two jurisdictions: the PROPERTY decides display; the USER decides personal-data handling. And fail closed when rules are missing. Include the synthetic test jurisdictions (test-minimal, test-strict, test-missing) and what each must prove.
--->
+How the rules work:
+- Every data field has tags: category (for example crime or rent), source, licence and attribution text.
+- Each jurisdiction has one rules file, for example `uk.yaml`.
+- The property's jurisdiction decides what is shown and how. The user's location decides how their personal data is handled.
+- UK rules are written now. US rules come when work on DFW starts.
+
+Rules:
+- GOV-1: Every response MUST pass the rules check in one place on the server before it is sent. A test MUST fail the build if a response breaks a rule.
+- GOV-2: A field MUST be shown only if a rule for the property's jurisdiction explicitly allows it.
+- GOV-3: Fail closed. A jurisdiction with no rules file, or with a missing rule, MUST get the strictest rule set.
+- GOV-4: Three synthetic jurisdictions MUST be tested:
+  - `test-minimal`: very few rules. Proves that allowed fields come through.
+  - `test-strict`: bans most categories. Proves that banned fields are removed.
+  - `test-missing`: no rules file. Proves that it behaves exactly like `test-strict`.
 
 ### What data can be shown
 
-<!--
-Which data categories are allowed or banned, per jurisdiction.
--->
+Allowed in the UK (MVP): the 7 MVP factors and the postcode lookup.
+- Safety: crime counts per area, by crime type. No single crime events.
+- Schools: phase and location.
+- Rent: borough average.
+- Air quality, commute, groceries and amenities, parks.
+
+Rules:
+- GOV-5: Only the categories listed above MAY be shown for a UK property.
+- GOV-6: Crime MUST be shown as counts per area by crime type, never as single crime events.
+- GOV-7: These MUST NOT be shown in any jurisdiction, even if a rules file allows them:
+  - Demographic data: ethnicity, religion, nationality, age mix, income and similar.
+  - Any score or ranking of areas, including scores about politics or religion.
+  - Prices from scraped or unlicensed sources.
+- GOV-8: Places of worship MUST NOT be a filter. They MAY appear only as a neutral place on the map, with no count and no score.
 
 ### How data is shown
 
-<!--
-Display rules: required disclaimers, raw figures vs scores, rounding, source and date labels, "not available" wording.
--->
+- GOV-9: Every value MUST be a raw figure with its unit and area level, for example "Borough average, 2-bed: £2,150".
+- GOV-10: Every value MUST show its source and "as of" date (NFR-5). A missing value MUST show "[Factor] data not available" (ADR04).
+- GOV-11: These notes MUST be shown next to their factor:
+
+| Factor      | Note                                                               |
+| ----------- | ------------------------------------------------------------------ |
+| Safety      | "Police figures are an indication only, not official statistics."  |
+| Air quality | "Modelled, not measured."                                          |
+| Commute     | "Approximate: from the area centre, weekday morning peak."         |
+| Rent        | "Borough average. See listings for actual rents."                  |
+
+- GOV-12: Every page MUST show "This is information only, not legal or financial advice."
 
 ### Data licence terms
 
-<!--
-For each source: licence name, required attribution text, commercial use allowed or not, caching/storage limits. A field whose licence is unknown should not be shown (fail closed).
--->
+All MVP sources allow storage and commercial use.
+
+| Source                              | Licence                              | Attribution to show                                                                                  |
+| ----------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Police, schools, rent, air quality  | OGL v3.0                             | "Contains public sector information licensed under the Open Government Licence v3.0."                |
+| Postcode lookup                     | OGL v3.0                             | OS, Royal Mail and ONS lines (Spike findings)                                                        |
+| TfL commute                         | TfL licence (based on OGL v2.0)      | "Powered by TfL Open Data", plus OS and Geomni lines (Spike findings)                               |
+| Overture (amenities, parks)         | CDLA Permissive 2.0 / Apache 2.0     | "© Overture Maps Foundation" (to confirm)                                                            |
+
+- GOV-13: All attribution lines MUST appear on an "About the data" page. The lines for the data on a page MUST also appear in that page's footer.
+- GOV-14: A field whose licence is unknown MUST NOT be shown (fail closed).
+- GOV-15: TfL terms MUST be checked before each monthly commute recompute. If the licence ends, the stored travel times MUST no longer be used.
 
 ### Personal data handling
 
-<!--
-What personal data you collect (e.g. email for "notify me", analytics, IP in logs), why, how long you keep it, and the user's rights (access, delete). Which law applies depends on the USER's location (e.g. UK GDPR, Texas TDPSA).
--->
+The MVP collects very little: there are no accounts and no "notify me" email.
+
+| What we collect                         | Why                            | How long we keep it            |
+| --------------------------------------- | ------------------------------ | ------------------------------ |
+| IP address in server logs               | Security and debugging         | 30 days, then deleted          |
+| Page views, through cookieless analytics | To see if anyone uses the app  | Totals only, no personal data  |
+
+- GOV-16: The app MUST NOT set cookies, so no cookie banner is needed.
+- GOV-17: UK GDPR MUST apply to all users, wherever they are. It is the stricter law, and this follows the fail closed rule.
+- GOV-18: Server logs with IP addresses MUST be deleted after 30 days.
+- GOV-19: A privacy notice page MUST list what is collected and give a contact email.
+- GOV-20: Search filters and postcodes MUST NOT be linked to a person.
 
 ## Open questions
 
