@@ -251,6 +251,7 @@ The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
 - "Notify me" email signup. It brings in personal data handling.
 - Nursery and childcare as a factor. Known gap: Arjun's childcare need for his 2-year-old is not covered.
 - Flood risk (post-MVP). Lowest priority for Kunal. Includes the open question of surface water flooding.
+- Ofsted inspection outcomes for schools (post-MVP). The MVP shows schools from GIAS only, to keep the number of sources small.
 
 ### Cities
 
@@ -292,19 +293,20 @@ Which cities, in what order, and what "done" means for each city.
 | Factor                  | Unit of area                               | Source (UK)                                                                                          | Update frequency                                           | Licence                         |
 | ----------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------- |
 | Safety                  | LSOA (2021)                                | data.police.uk street-level crime                                                                    | Monthly                                                    | OGL v3.0                        |
-| Schools                 | School location, mapped to LSOA            | DfE Get Information about Schools (phase, location); Ofsted inspection outcomes                      | GIAS daily; Ofsted monthly                                 | OGL v3.0 (to confirm)           |
+| Schools                 | School location, mapped to LSOA            | DfE Get Information about Schools (phase, location). Ofsted inspection outcomes are post-MVP          | Daily                                                      | OGL v3.0                        |
 | Rent                    | Borough (local authority), by bedrooms     | ONS Price Index of Private Rents (PIPR)                                                              | Monthly                                                    | OGL (to confirm)                |
 | Air quality             | 20 m grid, averaged to LSOA                | GLA London Atmospheric Emissions Inventory (LAEI 2022): annual mean NO2, PM2.5                       | About every 3 years (2016, 2019, 2022)                     | To confirm                      |
 | Flood risk (post-MVP)   | Flood risk polygons, share of LSOA at risk | Environment Agency Risk of Flooding from Rivers and Sea; surface water risk (to confirm)             | To confirm                                                 | OGL, attribution required       |
 | Commute                 | LSOA centre to 6 hubs                      | TfL Journey Planner API (ADR02)                                                                      | Monthly                                                    | To confirm                      |
 | Groceries and amenities | Exact locations (points)                   | Overture Maps Places (ADR06): groceries, malls, GP surgeries, pharmacies, libraries, hospitals       | Each Overture release (about monthly, to confirm)          | CDLA Permissive 2.0; Apache 2.0 for Foursquare records |
-| Parks                   | LSOA                                       | ONS access to gardens and public green space (distance to nearest park); OS Open Greenspace (option) | ONS: irregular (April 2020 edition); OS: April and October | ONS: to confirm; OS: OGL        |
+| Parks                   | Exact locations (points)                   | Overture Maps Places (ADR07): `basic_category = park`                                                | Each Overture release (about monthly, to confirm)          | CDLA Permissive 2.0; Apache 2.0 for Foursquare records |
 
 #### Spike findings
 
 - **Rent is only available per borough, not per LSOA.** ONS PIPR gives borough level by bedrooms. Postcode district data exists only as ad hoc ONS releases. The rent filter uses the borough average (ADR05).
-- **Schools have no single Ofsted grade any more.** Since 10 November 2025 Ofsted grades up to 8 areas on a 5-point scale, and safeguarding as met / not met. Decided: for each school nearby, show its phase, safeguarding (met / not met), the main new judgements (inclusion, curriculum and teaching, leadership and governance), the inspection date and a link to the full Ofsted report. Data comes directly from the official Ofsted and GIAS files, not a third-party API. New and old (single grade) judgements are never combined or ranked as one scale (ADR01).
+- **Schools have no single Ofsted grade any more.** Since 10 November 2025 Ofsted grades up to 8 areas on a 5-point scale, and safeguarding as met / not met. Post-MVP: in the MVP each school shows only its phase and location from GIAS. Decided for later: for each school nearby, show its phase, safeguarding (met / not met), the main new judgements (inclusion, curriculum and teaching, leadership and governance), the inspection date and a link to the full Ofsted report. Data comes directly from the official Ofsted and GIAS files, not a third-party API. New and old (single grade) judgements are never combined or ranked as one scale (ADR01).
 - **Crime data is not official statistics.** data.police.uk says the figures are an indication only. The report should say so.
+- **Parks use Overture Maps Places too (ADR07).** Places only, because the Overture Base theme comes from OpenStreetMap (ODbL). Parks are points, and the import must drop non-parks such as retail parks.
 - **Groceries and amenities use Overture Maps (ADR06).** OpenStreetMap was rejected for its share-alike licence (ODbL), Geolytix for its unclear licence. ONS supermarket counts per MSOA are kept as a one-off quality check.
 - **Air quality is modelled, not measured, and updates only every few years.** The "as of" date will often be 2 to 4 years old.
 - **Postcode lookup (UC-2):** ONS Postcode Directory / National Statistics Postcode Lookup, quarterly. It includes Royal Mail and OS rights, so the licence must be checked.

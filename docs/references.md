@@ -55,8 +55,8 @@
 - [About data.police.uk](https://data.police.uk/about): licence OGL v3.0, monthly updates (Safety).
 - [Open Government Licence v3.0](https://nationalarchives.gov.uk/doc/open-government-licence/): licence terms and default attribution.
 - [MPS Recorded Crime: Geographic Breakdown](https://data.london.gov.uk/dataset/mps-recorded-crime-geographic-breakdown-exy3m): alternative London crime source (Safety).
-- [Get Information about Schools](https://get-information-schools.service.gov.uk/): DfE register of schools, phase and location, daily (Schools).
-- [Ofsted monthly management information: school inspections and outcomes](https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes): inspection outcomes, monthly (Schools).
+- [Get Information about Schools](https://get-information-schools.service.gov.uk/): DfE register of schools, phase and location, daily, licence OGL v3.0 (site footer) (Schools).
+- [Ofsted monthly management information: school inspections and outcomes](https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes): inspection outcomes, monthly, licence OGL v3.0 (Schools).
 - [State-funded schools inspections and outcomes methodology, August 2026](https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026): renewed inspection framework, 5-point scale (Schools).
 - [ONS Price index of private rents, UK: monthly price statistics](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics): rent by local authority (Rent).
 - [ONS PIPR detailed methodology](https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/priceindexofprivaterentsdetailedmethodology): bedrooms by local authority breakdown (Rent).
@@ -67,14 +67,16 @@
 - [OpenStreetMap copyright and licence](https://www.openstreetmap.org/copyright/en.html): ODbL terms (Groceries and amenities).
 - [OSMF licence and legal FAQ](https://osmfoundation.org/wiki/Licence_and_Legal_FAQ): produced work vs derivative database (Groceries and amenities).
 - [Geolytix supermarket data (blog)](https://livinggeography.blogspot.com/2023/02/geolytix-supermarket-data.html): quarterly supermarket points, licence not confirmed (Groceries and amenities).
-- [ONS access to gardens and public green space](https://www.ons.gov.uk/economy/environmentalaccounts/datasets/accesstogardensandpublicgreenspaceingreatbritain): LSOA distance to parks (Parks).
-- [OS Open Greenspace](https://www.ordnancesurvey.co.uk/products/os-open-greenspace): OGL, April and October updates (Parks).
+- [ONS access to gardens and public green space](https://www.ons.gov.uk/economy/environmentalaccounts/datasets/accesstogardensandpublicgreenspaceingreatbritain): LSOA distance to parks (Parks, rejected in ADR07).
+- [OS Open Greenspace](https://www.ordnancesurvey.co.uk/products/os-open-greenspace): OGL, April and October updates (Parks, fallback in ADR07).
 - [ONS Postcode Directory (Wikipedia)](https://en.wikipedia.org/wiki/ONS_Postcode_Directory): quarterly postcode to area lookup (Postcode lookup).
 - [Postcode directory for London](https://data.london.gov.uk/dataset/postcode-directory-for-london-exp5p): ONSPD on London Datastore, quarterly (Postcode lookup).
 - [GovData Education API docs](https://docs.govdata.dev/api/education): third-party API over Ofsted and GIAS data. Not used as a source (needs a key, extra dependency). Used as a reference for the new Ofsted judgement fields (Schools).
 - [Apify UK Ofsted inspections scraper](https://apify.com/parseforge/uk-ofsted-inspections-scraper/api/openapi): unofficial paid scraper of the Ofsted site. Rejected: scraping, no stated licence (Schools).
 - [Overture Maps Places guide](https://docs.overturemaps.org/guides/places): licence CDLA Permissive 2.0 / Apache 2.0, categories, schema change in September 2026 (Groceries and amenities, ADR06).
 - [Overture Maps FAQ](https://overturemaps.org/about/faq/): licence per theme (ADR06).
+- [Overture Maps Base guide](https://docs.overturemaps.org/guides/base): Base theme, including `land_use` parks, comes from OpenStreetMap and is ODbL (ADR07).
+- [Overture release catalog](https://stac.overturemaps.org/catalog.json): list of releases; 2026-11-18.0 used for the parks check (ADR07).
 - [ONS Explore Local Statistics: Supermarkets](https://www.ons.gov.uk/explore-local-statistics/indicators/supermarkets): ONS supermarket counts are built from Geolytix data, as at August 2023 (ADR06).
 - [ONS: Number of chain supermarkets across LADs and smaller areas](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/1numberofchainsupermarketsacrosslocalauthoritydistrictsladandsmallergeographicalareasintheuk): counts per MSOA, quality check for Overture (ADR06).
 - [ONS: Access to local amenities in England and Wales, October 2024](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/bulletins/accesstolocalamenitiesinenglandandwales/latest): GP surgeries, pharmacies, libraries per borough or town (ADR06 alternative).

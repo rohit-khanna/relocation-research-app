@@ -7,6 +7,7 @@ Tracks pending work on the project docs. Move items to Done as they land.
 - [ ] Check NHS data as an official source or check for GP surgeries, pharmacies and hospitals.
 - [ ] London data spike, follow-up: open each source page and confirm every "(to confirm)" in the Factors table, mainly licences.
 - [ ] Later: check each factor exists per census tract in DFW.
+- [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
 
 ## Open questions
 - [ ] Check TfL API key, rate limit and licence terms on the TfL API documentation page.
@@ -22,8 +23,11 @@ Tracks pending work on the project docs. Move items to Done as they land.
 
 ## Post-MVP
 - [ ] Flood risk factor: include surface water risk as well as rivers and sea?
+- [ ] Ofsted inspection outcomes for schools. Fields to show are already decided (requirements.md, Spike findings).
 
 ## Done
+- [x] ADR07: Overture Places for parks. Ofsted moved to post-MVP. The 7 MVP factors now use 6 sources.
+- [x] Schools licence confirmed: GIAS and Ofsted, OGL v3.0.
 - [x] Flood risk moved to post-MVP. MVP has 7 factors.
 - [x] ADR06: Overture Maps for groceries and amenities.
 - [x] Schools: Ofsted fields to show decided (requirements.md, Factors).
