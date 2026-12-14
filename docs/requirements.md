@@ -17,33 +17,190 @@ HOW TO USE THIS DOC
 
 ## Personas
 
-<!--
-Who uses the system. 2-3 personas is enough. For each:
-- Name and one-line description (e.g. "Priya, software engineer on H-1B, moving to London with two kids").
-- Goal: what they want to get done.
-- Context: device, time pressure, what they already know, what they do not know.
-- Pain today: what they do now and why it is bad.
-Also think about non-human or internal "users": an operator who checks data
-pipelines, or a data provider whose licence you must respect.
--->
+### Primary persona: Kunal
+
+Senior software engineer, 39 years, on an H-1B in the US. Moving to London by choice because US visa rules feel uncertain. New job in Canary Wharf. Family: spouse (can't work in the US on her visa, plans to work in the UK) and one child, age 6.
+
+#### Goal
+Leave the research with a shortlist of areas that are safe, have a primary school nearby, and fit his budget. Then go straight to actual rental listings in those areas.
+
+#### Filters (must pass)
+- Commute to Canary Wharf: 60 min max. Hybrid, ~3 days/week [guess].
+  Times are approximate: measured from the centre of the area to the hub, not door to door (ADR02).
+- Rent: about £2,200/month for a 2-bed flat or house.
+
+#### Priorities
+1. Safety: burglary and street crime
+2. Schools: a primary school nearby for a 6-year-old
+3. Rent value within budget
+4. Air quality
+5. Equal weight: flood risk, commute, groceries and amenities, parks
+
+#### Context
+- Researches from the US before moving, on both laptop and phone.
+- Timeline from offer to lease: unknown [assumption: 6 to 8 weeks].
+- Spouse will spend the most time in the area, so daytime safety and amenities matter to her.
+
+#### Pain
+- Data is spread across many sites, and he compares it by hand.
+- He pastes it into AI tools, but can't tell where the numbers came from or how old they are.
+- He has no feel for London areas, and school admissions there depend on distance.
+
+#### Trust
+Wants government-backed data, crime especially, with sources. Values links to community groups for first-hand views.
+
+#### Worst case
+Overpays near Canary Wharf, or picks a cheap area that's poorly served by transit.
+
+#### Product implications
+- Listings: link out to rental sites, with pre-filtered deep links where possible. No scraping.
+- Community groups (Facebook, Reddit): plain links only, no scores, kept separate from official data.
+
+---
+
+### Secondary persona: Meera (Kunal's spouse)
+
+Early 30s, professional background in Sales & Marketing. Couldn't work in the US on her dependant visa, and plans to look for work in the UK once settled. Will spend most weekdays in the neighbourhood with their 6-year-old.
+
+#### Goal
+A neighbourhood where daily life is easy and safe for her and the child, without a car.
+
+#### Needs (beyond Kunal's)
+- Daytime safety on the walk to school, shops and parks.
+- School and parks within walking distance.
+- Groceries and everyday shops nearby.
+- Reasonable transit to central London for her own future job search.
+
+#### Pain
+- Not in the research loop. Kunal sends links and screenshots.
+- Can't judge an area from listing photos.
+
+#### What she needs from the product
+A shareable report she can open on her phone, with no login, that shows the same facts Kunal sees. Links to real social media groups for the area (for example Facebook, Reddit), where she can join and learn more. Links only: the app hosts no discussions.
+
+---
+
+### Primary persona: Arjun (urgent move)
+
+Software engineer, 35 years, on an H-1B in the US. Laid off, with a 60-day grace period to leave or change status. Secured a UK job offer with visa sponsorship in week 4, so he has about 4 weeks left. Office King's Cross. Spouse and two children, ages 2 and 4.
+
+#### Goal
+Pick an area and sign a lease within days, from the US, without visiting.
+
+#### Filters (must pass)
+- Commute: max 90 mins.
+- Rent: tight budget after the layoff, about £1,500 to £1,800/month for a 1 or 2-bed flat.
+
+#### Context
+- No time to research for weeks. Needs an answer in one or two sittings.
+- Will likely sign sight unseen, or stay in short-term housing first.
+- Money is tight: relocation costs, deposit, and possibly no relocation package.
+- Needs childcare for the 2-year-old, and the 4-year-old is near UK school starting age.
+
+#### Pain
+- Under stress, too many sites and too many choices.
+- Can't afford a wrong pick, but also can't afford to wait.
+- Nursery places near home may have waiting lists, and childcare is expensive.
+
+#### Worst case
+Rushes into a lease in an area with no nursery or school place, or a long commute, because there was no time to check.
+
+---
+
+### Anti-personas (not building for)
+- Buyers. Rentals only.
+- Students and short-term movers, under 6 months.
+- Estate agents or landlords marketing a property.
+- Anyone wanting to filter areas by ethnicity, religion or demographics. This is out of scope by design (Fair Housing / governance).
 
 ## Use cases
 
-<!--
-What a persona does with the system, step by step. One use case per action.
-Format:
-  UC-1: <short title>
-  Actor: <persona>
-  Trigger: <what starts it>
-  Main flow: 1. ... 2. ... 3. ...
-  Alternate / error flows: <data missing, source down, unknown postcode, ...>
-  Result: <what the user sees at the end>
-Tips:
-- Start with the 3-5 most important ones. More can come later.
-- Error flows matter most for system design: they drive caching, fallbacks and
-  "not available" handling.
-- Mark which use cases are in the MVP and which are later.
--->
+| ID | Use case | Actor | MVP |
+|---|---|---|---|
+| UC-1 | Find areas with filters | Kunal, Arjun | Yes |
+| UC-2 | Look up an area by postcode | Kunal | Yes |
+| UC-3 | View an area report | All | Yes |
+| UC-4 | Share a report | Kunal, Meera | Yes |
+| UC-5 | Compare areas side by side | Kunal | Yes |
+| UC-6 | Go to rental listings for an area | Kunal, Arjun | Yes |
+
+### UC-1: Find areas with filters
+- **Actor:** Kunal (also Arjun)
+- **Trigger:** Has a job offer and an office location, but does not know the city's areas.
+- **Main flow:**
+  1. Picks a city (London) and a commute hub (Canary Wharf).
+  2. Sets limits, for example commute 60 min or less, rent £2,200 or less (2-bed), crime below a chosen level.
+  3. Sees the list (and map) of areas that pass. No ranking, raw values only (ADR01).
+  4. Opens an area's report (UC-3).
+- **Alternate / error flows:**
+  - No areas match: show which filter removed the most areas, so the user can relax it.
+  - An area has no data for a filtered factor: show it by default, marked for example
+    "Crime data not available". Show a count of such areas per factor. A toggle "Hide
+    areas with missing data", off by default, removes them (ADR04).
+  - Office is not near a hub: user picks the nearest hub, and the time is labelled as approximate (ADR02).
+  - A factor's data is stale: still filter on it, and show the "as of" date.
+- **Result:** A shortlist of areas that pass every filter, each value with its source and date.
+
+### UC-2: Look up an area by postcode
+- **Actor:** Kunal
+- **Trigger:** Saw a listing or heard of an area and wants to check it.
+- **Main flow:**
+  1. Enters a postcode.
+  2. The system finds the statistical area (LSOA) for it.
+  3. Opens the report for that area (UC-3).
+- **Alternate / error flows:**
+  - Postcode is not valid: show a clear message and an example of a valid format.
+  - Postcode is valid but outside the supported cities: say which cities are covered.
+  - Postcode lookup source is down: show a clear message and suggest trying later.
+- **Result:** The report for the area that contains the postcode.
+
+### UC-3: View an area report
+- **Actor:** Kunal, Meera, Arjun
+- **Trigger:** Opens an area from UC-1, UC-2 or a shared link (UC-4).
+- **Main flow:**
+  1. Sees each factor with its raw value, unit, source, "as of" date and area level (for example "borough level" when data is not available per LSOA).
+  2. Sees commute times to the hubs.
+  3. Sees links to community groups, kept apart from official data and not scored.
+- **Alternate / error flows:**
+  - No data for a factor: show "not available", never a blank or a guess.
+  - Data is stale: show the value with its "as of" date.
+  - A source is down: show the last known data with its date.
+  - Governance rule missing for the jurisdiction: apply the strictest rule set (fail closed).
+- **Result:** One page with all factors for the area and where each number came from.
+
+### UC-4: Share a report
+- **Actor:** Kunal (sends), Meera (opens)
+- **Trigger:** Kunal wants Meera to see an area he is considering.
+- **Main flow:**
+  1. Kunal copies the report link. It is a deep link that holds the hub, filters and area.
+  2. Meera opens it on her phone, without logging in.
+  3. She sees the same facts Kunal sees.
+- **Alternate / error flows:**
+  - Data was updated after the link was shared: show current data, with "as of" dates.
+  - Link points to an area that no longer exists (for example after an LSOA boundary change): show a clear message and a link to search.
+- **Result:** Meera sees the report on her phone, readable without zooming.
+
+### UC-5: Compare areas side by side
+- **Actor:** Kunal
+- **Trigger:** Has 2 to 4 areas on his shortlist.
+- **Main flow:**
+  1. Selects 2 to 4 areas.
+  2. Sees their factors in one table, raw values with source and date. No winner is picked.
+- **Alternate / error flows:**
+  - An area is missing a factor: that cell shows "not available".
+  - Areas have data from different dates: each cell shows its own date.
+- **Result:** One table to compare the shortlist.
+
+### UC-6: Go to rental listings for an area
+- **Actor:** Kunal, Arjun
+- **Trigger:** Has picked an area and wants to see real listings.
+- **Main flow:**
+  1. Clicks a listings link on the report.
+  2. Lands on a rental site, pre-filtered by location, rent and bedrooms where the site supports it. No scraping.
+- **Alternate / error flows:**
+  - The rental site does not support pre-filtered links: link to the site's search for the nearest place name or postcode district.
+  - Statistical areas do not match the site's place names: use the postcode district that covers most of the area.
+- **Result:** The user is on a rental site, looking at listings for the area.
 
 ## MVP scope
 
@@ -52,13 +209,68 @@ The smallest version that proves the idea and the design. Be explicit about
 what is IN and what is OUT. Out-of-scope lists prevent scope creep.
 -->
 
+The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
+
+#### In
+- Use cases UC-1 to UC-6.
+- Search by postcode, and threshold filters with no ranking (ADR01).
+- Commute times to fixed hubs, precomputed (ADR02).
+- 8 factors (see Factors), with source, "as of" date and area level on every value.
+- "Not available" shown when data is missing.
+- Rentals only.
+- Reports open without login, on laptop and phone.
+- Governance rules per jurisdiction, failing closed, tested with the synthetic
+  jurisdictions (test-minimal, test-strict, test-missing).
+- Links out to rental sites and community groups. No scraping.
+
+#### Out
+- Ranking or scoring of areas, including user-weighted ranking (later candidate, ADR01).
+- Commute from any address / isochrones (later candidate, ADR02).
+- User accounts, saved searches, alerts.
+- Buying property.
+- Demographic data, and any scoring of politics or religion.
+- Canada and India.
+- "Notify me" email signup. It brings in personal data handling.
+- Nursery and childcare as a factor. Known gap: Arjun's childcare need for his
+  2-year-old is not covered.
+
 ### Cities
 
 <!--
 Which cities, in what order, and what "done" means for each city.
 -->
 
-### Factors (6-8)
+#### 1. London (UK)
+- **Area covered:** Greater London (32 boroughs and the City of London), about 5,000 LSOAs.
+- **Hubs:** to decide (for example Canary Wharf, the City, King's Cross, Westminster).
+- **Done when:**
+  - Every valid Greater London postcode opens a report (UC-2).
+  - Every LSOA has a value or "not available" for every factor.
+  - Every shown value has a source, an "as of" date and an area level.
+  - Filters work across all LSOAs for every hub (UC-1).
+  - A shared report opens on a phone without login (UC-4).
+  - UK governance rules are in place and the synthetic jurisdiction tests pass.
+  - The app runs in the always-on mode (L1).
+
+#### 2. Dallas-Fort Worth (US)
+- **Purpose:** test the country-adapter design, not to serve a persona (no DFW persona yet).
+- **Area covered:** later (which counties, for example the core four: Dallas,
+  Tarrant, Collin, Denton). Unit of area: census tract.
+- **Hubs:** to decide.
+- **Done when:**
+  - The same factors as London are shown, or "not available" where no US source exists.
+  - All London "done" checks pass for DFW.
+  - US governance rules (including Fair Housing) are in place.
+  - Every change outside the US adapter that DFW needed is written down as a design finding.
+
+### Factors
+
+8 factors: safety, schools, rent, air quality, flood risk, commute, groceries and
+amenities, parks.
+
+- Schools is one category. Each school is shown with its phase (for example primary,
+  secondary).
+- Sources, area level, update frequency and licence come from the data spike.
 
 <!--
 Make a table with one row per factor:
