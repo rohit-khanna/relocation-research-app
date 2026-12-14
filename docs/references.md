@@ -1,8 +1,87 @@
 # Abbreviations
 
--  `LSOA`: Lower layer Super Output Area 
+- `ADR`: Architecture Decision Record
+- `AI`: Artificial Intelligence
+- `API`: Application Programming Interface
+- `CDLA`: Community Data License Agreement
+- `CDN`: Content Delivery Network
+- `DfE`: Department for Education (England)
+- `DFW`: Dallas-Fort Worth (US)
+- `EIF`: Education Inspection Framework (Ofsted)
+- `GDPR`: General Data Protection Regulation
+- `GP`: General Practitioner (family doctor)
+- `GIAS`: Get Information about Schools (DfE register of schools)
+- `GLA`: Greater London Authority
+- `GOV`: Governance requirement (ID prefix in requirements.md)
+- `ID`: Identifier
+- `KB` / `MB`: Kilobyte / Megabyte
+- `L1`: always-on mode, cheap and small (see vision.md)
+- `L3`: short-lived scaled-up evidence campaign mode (see vision.md)
+- `LAD`: Local Authority District
+- `LAEI`: London Atmospheric Emissions Inventory
+- `LSOA`: Lower layer Super Output Area
+- `MPS`: Metropolitan Police Service
+- `MSOA`: Middle layer Super Output Area
+- `MVP`: Minimum Viable Product
+- `NHS`: National Health Service
+- `NFR`: Non-Functional Requirement
+- `NO2`: Nitrogen dioxide
+- `ODbL`: Open Database License
+- `Ofsted`: Office for Standards in Education, Children's Services and Skills
+- `OGL`: Open Government Licence
+- `ONS`: Office for National Statistics
+- `ONSPD`: ONS Postcode Directory
+- `OS`: Ordnance Survey
+- `OSM`: OpenStreetMap
+- `OSMF`: OpenStreetMap Foundation
+- `PIPR`: Price Index of Private Rents (ONS)
+- `PM2.5`: Particulate matter 2.5 micrometres or smaller
+- `SLO`: Service Level Objective
+- `TDPSA`: Texas Data Privacy and Security Act
+- `TfL`: Transport for London
+- `UC`: Use Case
+- `UK`: United Kingdom
+- `US`: United States
+- `ZIP`: Zone Improvement Plan (US postcode)
 
 # References
 
 - [LSOA Atlas Greater London Authority](https://data.london.gov.uk/dataset/lsoa-atlas-2n8zy)
 - [TfL API documentation](https://tfl.gov.uk/info-for/open-data-users/api-documentation): routing source for commute times (ADR02). Key and rate limit details not yet checked on the page.
+
+## London data spike (2026-12-14)
+
+- [data.police.uk data downloads](https://data.police.uk/data/): street-level crime by LSOA, monthly (Safety).
+- [About data.police.uk](https://data.police.uk/about): licence OGL v3.0, monthly updates (Safety).
+- [Open Government Licence v3.0](https://nationalarchives.gov.uk/doc/open-government-licence/): licence terms and default attribution.
+- [MPS Recorded Crime: Geographic Breakdown](https://data.london.gov.uk/dataset/mps-recorded-crime-geographic-breakdown-exy3m): alternative London crime source (Safety).
+- [Get Information about Schools](https://get-information-schools.service.gov.uk/): DfE register of schools, phase and location, daily (Schools).
+- [Ofsted monthly management information: school inspections and outcomes](https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes): inspection outcomes, monthly (Schools).
+- [State-funded schools inspections and outcomes methodology, August 2026](https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026): renewed inspection framework, 5-point scale (Schools).
+- [ONS Price index of private rents, UK: monthly price statistics](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics): rent by local authority (Rent).
+- [ONS PIPR detailed methodology](https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/priceindexofprivaterentsdetailedmethodology): bedrooms by local authority breakdown (Rent).
+- [GLA London Rents Map](https://www.london.gov.uk/programmes-strategies/housing-and-land/improving-private-rented-sector/london-rents-map): borough-level averages from PIPR (Rent).
+- [ONS private rental market in London, April 2025 to March 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/adhocs/3389privaterentalmarketinlondonapril2025tomarch2026): ad hoc postcode district rents (Rent).
+- [LAEI 2022 on London Datastore](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): modelled NO2 and PM2.5, 20 m grid (Air quality).
+- [Risk of Flooding from Rivers and Sea on data.gov.uk](https://www.data.gov.uk/dataset/943d2bbb-aa08-45d1-96cb-42556cd01d94/risk-of-flooding-from-rivers-and-sea2): Environment Agency, OGL (Flood risk).
+- [OpenStreetMap copyright and licence](https://www.openstreetmap.org/copyright/en.html): ODbL terms (Groceries and amenities).
+- [OSMF licence and legal FAQ](https://osmfoundation.org/wiki/Licence_and_Legal_FAQ): produced work vs derivative database (Groceries and amenities).
+- [Geolytix supermarket data (blog)](https://livinggeography.blogspot.com/2023/02/geolytix-supermarket-data.html): quarterly supermarket points, licence not confirmed (Groceries and amenities).
+- [ONS access to gardens and public green space](https://www.ons.gov.uk/economy/environmentalaccounts/datasets/accesstogardensandpublicgreenspaceingreatbritain): LSOA distance to parks (Parks).
+- [OS Open Greenspace](https://www.ordnancesurvey.co.uk/products/os-open-greenspace): OGL, April and October updates (Parks).
+- [ONS Postcode Directory (Wikipedia)](https://en.wikipedia.org/wiki/ONS_Postcode_Directory): quarterly postcode to area lookup (Postcode lookup).
+- [Postcode directory for London](https://data.london.gov.uk/dataset/postcode-directory-for-london-exp5p): ONSPD on London Datastore, quarterly (Postcode lookup).
+- [GovData Education API docs](https://docs.govdata.dev/api/education): third-party API over Ofsted and GIAS data. Not used as a source (needs a key, extra dependency). Used as a reference for the new Ofsted judgement fields (Schools).
+- [Apify UK Ofsted inspections scraper](https://apify.com/parseforge/uk-ofsted-inspections-scraper/api/openapi): unofficial paid scraper of the Ofsted site. Rejected: scraping, no stated licence (Schools).
+- [Overture Maps Places guide](https://docs.overturemaps.org/guides/places): licence CDLA Permissive 2.0 / Apache 2.0, categories, schema change in September 2026 (Groceries and amenities, ADR06).
+- [Overture Maps FAQ](https://overturemaps.org/about/faq/): licence per theme (ADR06).
+- [ONS Explore Local Statistics: Supermarkets](https://www.ons.gov.uk/explore-local-statistics/indicators/supermarkets): ONS supermarket counts are built from Geolytix data, as at August 2023 (ADR06).
+- [ONS: Number of chain supermarkets across LADs and smaller areas](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/1numberofchainsupermarketsacrosslocalauthoritydistrictsladandsmallergeographicalareasintheuk): counts per MSOA, quality check for Overture (ADR06).
+- [ONS: Access to local amenities in England and Wales, October 2024](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/bulletins/accesstolocalamenitiesinenglandandwales/latest): GP surgeries, pharmacies, libraries per borough or town (ADR06 alternative).
+- [ONS: Number of GP surgeries in local areas](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/numberofgpsurgeriesinlocalareasenglandandwales): borough-level counts (ADR06 alternative).
+- [ONS: Number of community facilities in local areas](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/numberofcommunityfacilitiesinlocalareasenglandandwales): borough-level counts (ADR06 alternative).
+- [ONS: Number of parks and play areas in local areas](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/numberofparksandplayareasinlocalareasenglandandwales): borough or town level (Parks).
+- [ONS: Number of sports facilities across LADs and MSOAs](https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/numberofsportsfacilitiesacrosslocalauthoritydistrictsladandmiddlelayersuperoutputareasmsoainenglandandwales): not used yet.
+- [Point of Interest data for the UK (GeoDS)](https://data.geods.ac.uk/dataset/69064487-df80-4239-980a-d44f6f787a47): Overture-based UK places, validated against Geolytix supermarkets (ADR06).
+- [Birmingham Geolytix Retail Points metadata](https://maps.birmingham.gov.uk/server/rest/services/mybrummap/Geolytix_Retail_Points/MapServer/info/iteminfo?f=pjson): "© Geolytix" copyright notice, no licence stated (ADR06 alternative).
+- [Geolytix use case (data.europa.eu)](https://data.europa.eu/sites/default/files/use-cases/united_kingdom_-_geolytix.pdf): Geolytix releases supermarket locations as open data, licence not named (ADR06 alternative).

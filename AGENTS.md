@@ -11,3 +11,4 @@
 - Confirm the commit message before committing the code
 - Follow Conventional Commits
 - Add every external reference (web page, dataset, API) used for a decision or spike to `docs/references.md`.
+- Add the full form of every abbreviation used in the docs to the Abbreviations list in `docs/references.md`.

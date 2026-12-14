@@ -22,14 +22,17 @@ HOW TO USE THIS DOC
 Senior software engineer, 39 years, on an H-1B in the US. Moving to London by choice because US visa rules feel uncertain. New job in Canary Wharf. Family: spouse (can't work in the US on her visa, plans to work in the UK) and one child, age 6.
 
 #### Goal
+
 Leave the research with a shortlist of areas that are safe, have a primary school nearby, and fit his budget. Then go straight to actual rental listings in those areas.
 
 #### Filters (must pass)
+
 - Commute to Canary Wharf: 60 min max. Hybrid, ~3 days/week [guess].
   Times are approximate: measured from the centre of the area to the hub, not door to door (ADR02).
 - Rent: about £2,200/month for a 2-bed flat or house.
 
 #### Priorities
+
 1. Safety: burglary and street crime
 2. Schools: a primary school nearby for a 6-year-old
 3. Rent value within budget
@@ -37,22 +40,27 @@ Leave the research with a shortlist of areas that are safe, have a primary schoo
 5. Equal weight: flood risk, commute, groceries and amenities, parks
 
 #### Context
+
 - Researches from the US before moving, on both laptop and phone.
 - Timeline from offer to lease: unknown [assumption: 6 to 8 weeks].
 - Spouse will spend the most time in the area, so daytime safety and amenities matter to her.
 
 #### Pain
+
 - Data is spread across many sites, and he compares it by hand.
 - He pastes it into AI tools, but can't tell where the numbers came from or how old they are.
 - He has no feel for London areas, and school admissions there depend on distance.
 
 #### Trust
+
 Wants government-backed data, crime especially, with sources. Values links to community groups for first-hand views.
 
 #### Worst case
+
 Overpays near Canary Wharf, or picks a cheap area that's poorly served by transit.
 
 #### Product implications
+
 - Listings: link out to rental sites, with pre-filtered deep links where possible. No scraping.
 - Community groups (Facebook, Reddit): plain links only, no scores, kept separate from official data.
 
@@ -63,19 +71,23 @@ Overpays near Canary Wharf, or picks a cheap area that's poorly served by transi
 Early 30s, professional background in Sales & Marketing. Couldn't work in the US on her dependant visa, and plans to look for work in the UK once settled. Will spend most weekdays in the neighbourhood with their 6-year-old.
 
 #### Goal
+
 A neighbourhood where daily life is easy and safe for her and the child, without a car.
 
 #### Needs (beyond Kunal's)
+
 - Daytime safety on the walk to school, shops and parks.
 - School and parks within walking distance.
 - Groceries and everyday shops nearby.
 - Reasonable transit to central London for her own future job search.
 
 #### Pain
+
 - Not in the research loop. Kunal sends links and screenshots.
 - Can't judge an area from listing photos.
 
 #### What she needs from the product
+
 A shareable report she can open on her phone, with no login, that shows the same facts Kunal sees. Links to real social media groups for the area (for example Facebook, Reddit), where she can join and learn more. Links only: the app hosts no discussions.
 
 ---
@@ -85,29 +97,35 @@ A shareable report she can open on her phone, with no login, that shows the same
 Software engineer, 35 years, on an H-1B in the US. Laid off, with a 60-day grace period to leave or change status. Secured a UK job offer with visa sponsorship in week 4, so he has about 4 weeks left. Office King's Cross. Spouse and two children, ages 2 and 4.
 
 #### Goal
+
 Pick an area and sign a lease within days, from the US, without visiting.
 
 #### Filters (must pass)
+
 - Commute: max 90 mins.
 - Rent: tight budget after the layoff, about £1,500 to £1,800/month for a 1 or 2-bed flat.
 
 #### Context
+
 - No time to research for weeks. Needs an answer in one or two sittings.
 - Will likely sign sight unseen, or stay in short-term housing first.
 - Money is tight: relocation costs, deposit, and possibly no relocation package.
 - Needs childcare for the 2-year-old, and the 4-year-old is near UK school starting age.
 
 #### Pain
+
 - Under stress, too many sites and too many choices.
 - Can't afford a wrong pick, but also can't afford to wait.
 - Nursery places near home may have waiting lists, and childcare is expensive.
 
 #### Worst case
+
 Rushes into a lease in an area with no nursery or school place, or a long commute, because there was no time to check.
 
 ---
 
 ### Anti-personas (not building for)
+
 - Buyers. Rentals only.
 - Students and short-term movers, under 6 months.
 - Estate agents or landlords marketing a property.
@@ -115,16 +133,17 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 
 ## Use cases
 
-| ID | Use case | Actor | MVP |
-|---|---|---|---|
-| UC-1 | Find areas with filters | Kunal, Arjun | Yes |
-| UC-2 | Look up an area by postcode | Kunal | Yes |
-| UC-3 | View an area report | All | Yes |
-| UC-4 | Share a report | Kunal, Meera | Yes |
-| UC-5 | Compare areas side by side | Kunal | Yes |
+| ID   | Use case                          | Actor        | MVP |
+| ---- | --------------------------------- | ------------ | --- |
+| UC-1 | Find areas with filters           | Kunal, Arjun | Yes |
+| UC-2 | Look up an area by postcode       | Kunal        | Yes |
+| UC-3 | View an area report               | All          | Yes |
+| UC-4 | Share a report                    | Kunal, Meera | Yes |
+| UC-5 | Compare areas side by side        | Kunal        | Yes |
 | UC-6 | Go to rental listings for an area | Kunal, Arjun | Yes |
 
 ### UC-1: Find areas with filters
+
 - **Actor:** Kunal (also Arjun)
 - **Trigger:** Has a job offer and an office location, but does not know the city's areas.
 - **Main flow:**
@@ -142,6 +161,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 - **Result:** A shortlist of areas that pass every filter, each value with its source and date.
 
 ### UC-2: Look up an area by postcode
+
 - **Actor:** Kunal
 - **Trigger:** Saw a listing or heard of an area and wants to check it.
 - **Main flow:**
@@ -155,6 +175,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 - **Result:** The report for the area that contains the postcode.
 
 ### UC-3: View an area report
+
 - **Actor:** Kunal, Meera, Arjun
 - **Trigger:** Opens an area from UC-1, UC-2 or a shared link (UC-4).
 - **Main flow:**
@@ -169,6 +190,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 - **Result:** One page with all factors for the area and where each number came from.
 
 ### UC-4: Share a report
+
 - **Actor:** Kunal (sends), Meera (opens)
 - **Trigger:** Kunal wants Meera to see an area he is considering.
 - **Main flow:**
@@ -181,6 +203,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 - **Result:** Meera sees the report on her phone, readable without zooming.
 
 ### UC-5: Compare areas side by side
+
 - **Actor:** Kunal
 - **Trigger:** Has 2 to 4 areas on his shortlist.
 - **Main flow:**
@@ -192,6 +215,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
 - **Result:** One table to compare the shortlist.
 
 ### UC-6: Go to rental listings for an area
+
 - **Actor:** Kunal, Arjun
 - **Trigger:** Has picked an area and wants to see real listings.
 - **Main flow:**
@@ -212,10 +236,12 @@ what is IN and what is OUT. Out-of-scope lists prevent scope creep.
 The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
 
 #### In
+
 - Use cases UC-1 to UC-6.
 - Search by postcode, and threshold filters with no ranking (ADR01).
 - Commute times to fixed hubs, precomputed (ADR02).
-- 8 factors (see Factors), with source, "as of" date and area level on every value.
+- 7 factors (see Factors), with source, "as of" date and area level on every value.
+  Flood risk is post-MVP.
 - "Not available" shown when data is missing.
 - Rentals only.
 - Reports open without login, on laptop and phone.
@@ -224,6 +250,7 @@ The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
 - Links out to rental sites and community groups. No scraping.
 
 #### Out
+
 - Ranking or scoring of areas, including user-weighted ranking (later candidate, ADR01).
 - Commute from any address / isochrones (later candidate, ADR02).
 - User accounts, saved searches, alerts.
@@ -233,6 +260,8 @@ The MVP is London, end to end. Dallas-Fort Worth comes after London is done.
 - "Notify me" email signup. It brings in personal data handling.
 - Nursery and childcare as a factor. Known gap: Arjun's childcare need for his
   2-year-old is not covered.
+- Flood risk (post-MVP). Lowest priority for Kunal. Includes the open question of
+  surface water flooding.
 
 ### Cities
 
@@ -241,6 +270,7 @@ Which cities, in what order, and what "done" means for each city.
 -->
 
 #### 1. London (UK)
+
 - **Area covered:** Greater London (32 boroughs and the City of London), about 5,000 LSOAs.
 - **Hubs:** Canary Wharf, King's Cross, City (Bank), Westminster, Paddington, Stratford (ADR02).
 - **Done when:**
@@ -253,6 +283,7 @@ Which cities, in what order, and what "done" means for each city.
   - The app runs in the always-on mode (L1).
 
 #### 2. Dallas-Fort Worth (US)
+
 - **Purpose:** test the country-adapter design, not to serve a persona (no DFW persona yet).
 - **Area covered:** later (which counties, for example the core four: Dallas,
   Tarrant, Collin, Denton). Unit of area: census tract.
@@ -266,20 +297,47 @@ Which cities, in what order, and what "done" means for each city.
 ### Factors
 
 8 factors: safety, schools, rent, air quality, flood risk, commute, groceries and
-amenities, parks.
+amenities, parks. Flood risk is post-MVP, so the MVP has 7.
 
 - Schools is one category. Each school is shown with its phase (for example primary,
   secondary).
-- Sources, area level, update frequency and licence come from the data spike.
+- Sources below are from the London data spike (first pass, desk research on
+  2026-12-14). "(to confirm)" means the source page was not checked directly.
+  Links are in `references.md`. US sources: later (DFW spike).
 
-<!--
-Make a table with one row per factor:
-  | Factor | What the user sees | Unit of area | Source (UK) | Source (US) | Update frequency | Licence |
-Ask for each factor:
-- Is there an official/licensed source in BOTH countries? If not, how is "not available" shown?
-- At which area level is the data (postcode, LSOA, borough, county)?
-- Does it pass the legal rules in vision.md (no demographics, no scoring of religion/politics)?
--->
+| Factor                  | Unit of area                               | Source (UK)                                                                                          | Update frequency                                           | Licence                         |
+| ----------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------- |
+| Safety                  | LSOA (2021)                                | data.police.uk street-level crime                                                                    | Monthly                                                    | OGL v3.0                        |
+| Schools                 | School location, mapped to LSOA            | DfE Get Information about Schools (phase, location); Ofsted inspection outcomes                      | GIAS daily; Ofsted monthly                                 | OGL v3.0 (to confirm)           |
+| Rent                    | Borough (local authority), by bedrooms     | ONS Price Index of Private Rents (PIPR)                                                              | Monthly                                                    | OGL (to confirm)                |
+| Air quality             | 20 m grid, averaged to LSOA                | GLA London Atmospheric Emissions Inventory (LAEI 2022): annual mean NO2, PM2.5                       | About every 3 years (2016, 2019, 2022)                     | To confirm                      |
+| Flood risk (post-MVP)   | Flood risk polygons, share of LSOA at risk | Environment Agency Risk of Flooding from Rivers and Sea; surface water risk (to confirm)             | To confirm                                                 | OGL, attribution required       |
+| Commute                 | LSOA centre to 6 hubs                      | TfL Journey Planner API (ADR02)                                                                      | Monthly                                                    | To confirm                      |
+| Groceries and amenities | Exact locations (points)                   | Overture Maps Places (ADR06): groceries, malls, GP surgeries, pharmacies, libraries, hospitals       | Each Overture release (about monthly, to confirm)          | CDLA Permissive 2.0; Apache 2.0 for Foursquare records |
+| Parks                   | LSOA                                       | ONS access to gardens and public green space (distance to nearest park); OS Open Greenspace (option) | ONS: irregular (April 2020 edition); OS: April and October | ONS: to confirm; OS: OGL        |
+
+#### Spike findings
+
+- **Rent is only available per borough, not per LSOA.** ONS PIPR gives borough
+  level by bedrooms. Postcode district data exists only as ad hoc ONS releases. The
+  rent filter uses the borough average (ADR05).
+- **Schools have no single Ofsted grade any more.** Since 10 November 2025 Ofsted
+  grades up to 8 areas on a 5-point scale, and safeguarding as met / not met.
+  Decided: for each school nearby, show its phase, safeguarding (met / not met), the
+  main new judgements (inclusion, curriculum and teaching, leadership and governance),
+  the inspection date and a link to the full Ofsted report. Data comes directly from
+  the official Ofsted and GIAS files, not a third-party API. New and old (single
+  grade) judgements are never combined or ranked as one scale (ADR01).
+- **Crime data is not official statistics.** data.police.uk says the figures are an
+  indication only. The report should say so.
+- **Groceries and amenities use Overture Maps (ADR06).** OpenStreetMap was rejected
+  for its share-alike licence (ODbL), Geolytix for its unclear licence. ONS supermarket
+  counts per MSOA are kept as a one-off quality check.
+- **Air quality is modelled, not measured, and updates only every few years.** The
+  "as of" date will often be 2 to 4 years old.
+- **Postcode lookup (UC-2):** ONS Postcode Directory / National Statistics Postcode
+  Lookup, quarterly. It includes Royal Mail and OS rights, so the licence must be
+  checked.
 
 ## Non-functional requirements
 
