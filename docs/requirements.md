@@ -323,32 +323,84 @@ Tip: give separate targets for L1 (always-on, free tier) and L3 (campaign) where
 
 ### Latency
 
-<!--
-Use percentiles (p50, p95, p99), not averages. Say which request (search, report, compare) and whether it is a cache hit or miss.
--->
+Times are server response times only, not browser rendering. Warm targets apply on L1 at normal load and on L3 at 100x load. Cold start targets apply on L1 only, because free-tier hosting can be slow on the first request after an idle period. All targets are measured with k6.
+
+| Request                     | p95, warm     | p95, cold start (L1 only) |
+| --------------------------- | ------------- | ------------------------- |
+| Area report (UC-2, UC-3)    | under 300 ms  | under 3 s                 |
+| Filter search (UC-1)        | under 500 ms  | under 3 s                 |
+| Compare areas (UC-5)        | under 800 ms  | under 3 s                 |
+
+- NFR-1: p95 area report response time MUST be under 300 ms (warm) and under 3 s (cold start, L1), measured by k6.
+- NFR-2: p95 filter search response time MUST be under 500 ms (warm) and under 3 s (cold start, L1), measured by k6.
+- NFR-3: p95 compare response time MUST be under 800 ms (warm) and under 3 s (cold start, L1), measured by k6.
 
 ### Data freshness
 
-<!--
-How old data may be before it counts as stale, per factor. Crime may update monthly, school ratings yearly. Say what the user sees when data is stale (e.g. "as of" date). This becomes your data-freshness SLO.
--->
+One rule for all factors: import each new source release within 7 days of publication. Data is stale when it is older than 2 times its normal update cycle.
+
+| Factor                     | Source updates                | Stale after                 |
+| -------------------------- | ----------------------------- | --------------------------- |
+| Safety                     | Monthly                       | 2 months                    |
+| Schools                    | Daily (imported monthly)      | 2 months                    |
+| Rent                       | Monthly                       | 2 months                    |
+| Commute                    | Recomputed monthly (ADR02)    | 2 months                    |
+| Groceries and amenities    | Monthly (Overture)            | 2 months                    |
+| Parks                      | Monthly (Overture)            | 2 months                    |
+| Postcode lookup            | Quarterly                     | 6 months                    |
+| Air quality                | Every few years               | Never; show its date only   |
+
+- NFR-4: A new source release MUST be imported within 7 days of publication, measured by comparing the import job log with the source release date.
+- NFR-5: Every data point MUST show its "as of" date. Stale data MUST stay visible with a "may be out of date" label.
 
 ### Availability
 
-<!--
-Target uptime as a percentage over a period (e.g. 99% per month), and what counts as "down". Also say what must still work when an upstream source is down (e.g. serve last known data with its date).
--->
+"Down" means an area report request fails or takes longer than 3 s, checked by an uptime monitor every 5 minutes.
+
+| Mode            | Uptime target              | Allowed downtime           |
+| --------------- | -------------------------- | -------------------------- |
+| L1 (free tier)  | 99% per month              | About 7 hours a month      |
+| L3 (campaign)   | 99.9% during the campaign  | About 43 minutes a month   |
+
+- NFR-6: Uptime MUST be at least 99% per month on L1 and 99.9% during an L3 campaign, measured by the uptime monitor.
+- NFR-7: When a source is down, the app MUST keep serving the last good data with its "as of" date. The import job retries later. No source is called while the user searches.
+- Risk: Supabase Free pauses a project after about a week with no activity. A scheduled ping must keep it awake.
 
 ### Capacity estimates
 
-<!--
-Back-of-envelope numbers. Show your working so a reviewer can check it.
-- Users: daily active users, peak requests per second (and the x100 design target).
-- Read/write ratio.
-- Data volume: number of areas x factors x history, size per row, total GB per city. Check this against the 500 MB Supabase Free limit.
-- Upstream calls: requests per day to each source, against their rate limits.
-These numbers set the load targets for the L3 evidence campaign.
--->
+#### Users and traffic
+
+Working: 20 requests per user per day. Average requests per second = requests per day / 86,400. Peak = 10 x average.
+
+|                          | Normal    | Spike day (for example, a Reddit post) | L3 target  |
+| ------------------------ | --------- | -------------------------------------- | ---------- |
+| Daily users              | 10        | 500                                    | 10,000     |
+| Requests per day         | 200       | 10,000                                 | 200,000    |
+| Average requests/second  | 0.002     | 0.12                                   | 2.3        |
+| Peak requests/second     | under 0.1 | about 1                                | about 25   |
+
+- The L3 target is not 100x of the normal day, because that is too small to stress any setup. It is about 20x the spike day.
+- Read/write ratio: nearly 100% reads. Users only read. Writes come only from the import jobs.
+- NFR-8: The system MUST meet NFR-1 to NFR-3 at 25 requests per second on L3, measured by a k6 load test. The test then raises the load until the system breaks.
+
+#### Data size and source calls
+
+Check: London must fit in the 500 MB limit of Supabase Free. Sizes are rough estimates.
+
+| Data                                                    | Rough size   |
+| ------------------------------------------------------- | ------------ |
+| Area boundaries (5,000 LSOAs, simplified shapes)        | 10 MB        |
+| Postcode lookup (about 300,000 London postcodes)        | 30 MB        |
+| Crime, counts per LSOA per month (12 months)            | 40 MB        |
+| Commute (5,000 LSOAs x 6 hubs, 12 months)               | 35 MB        |
+| Groceries, amenities, parks and schools (points)        | 10 MB        |
+| Rent, air quality and other factor values               | under 5 MB   |
+| Total, with indexes (about 1.5x)                        | about 200 MB |
+
+- Raw crime records are about 200 MB a year, so only counts per LSOA per month are stored.
+- TfL: 30,000 journeys a month. At 500 calls per minute this takes about 1 hour.
+- All other sources are bulk file downloads, a few each month.
+- NFR-9: The London database MUST stay under 500 MB on L1, measured by the database size report after each import.
 
 ## Governance requirements
 

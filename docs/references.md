@@ -34,6 +34,7 @@
 - `OS`: Ordnance Survey
 - `OSM`: OpenStreetMap
 - `OSMF`: OpenStreetMap Foundation
+- `p50` / `p95` / `p99`: 50th / 95th / 99th percentile (for example, p95 is the time that 95 out of 100 requests meet or beat)
 - `PIPR`: Price Index of Private Rents (ONS)
 - `PM2.5`: Particulate matter 2.5 micrometres or smaller
 - `SLO`: Service Level Objective
@@ -46,6 +47,7 @@
 
 # References
 
+- [k6 documentation](https://grafana.com/docs/k6/latest/): open-source load-testing tool from Grafana Labs, used to measure latency targets (NFR-1 to NFR-3).
 - [LSOA Atlas Greater London Authority](https://data.london.gov.uk/dataset/lsoa-atlas-2n8zy)
 - [TfL API documentation](https://tfl.gov.uk/info-for/open-data-users/api-documentation): routing source for commute times (ADR02).
 - [TfL Transport Data Service terms](https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service): licence based on OGL v2.0, attribution lines, 500 calls per minute per feed; read in a browser on 2026-12-14 because the page blocks automated fetches (Commute, ADR02).

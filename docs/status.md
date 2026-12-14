@@ -3,7 +3,6 @@
 Tracks pending work by phase. Move items to Done as they land.
 
 ## 1. Requirements (now)
-- [ ] Non-functional requirements: latency, data freshness, availability, capacity
 - [ ] Governance: what data can be shown, how data is shown, data licence terms, personal data handling
 - [ ] Open questions section in requirements.md
 - [ ] Remove template comments from filled sections.
@@ -11,7 +10,7 @@ Tracks pending work by phase. Move items to Done as they land.
 - [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
 
 ## 2. Design
-- Nothing yet.
+- [ ] Area report: store a ready-made report per area, or build it on each request from stored factor values.
 
 ## 3. Implement
 - [ ] Overture Maps: choose the confidence threshold, map the 6 amenity types to Overture categories, confirm the release frequency, and compare supermarket counts per MSOA with ONS once (ADR06).
@@ -25,6 +24,7 @@ Tracks pending work by phase. Move items to Done as they land.
 - [ ] DFW: check each factor exists per census tract.
 
 ## Done
+- [x] Non-functional requirements NFR-1 to NFR-9: latency, data freshness, availability, capacity.
 - [x] TfL licence checked: based on OGL v2.0, stored travel times allowed, attribution and 500 calls per minute (requirements.md, Spike findings).
 - [x] Licences confirmed for Rent (PIPR), postcode lookup and Air quality (LAEI).
 - [x] ADR07: Overture Places for parks. Ofsted moved to post-MVP. The 7 MVP factors now use 6 sources.
