@@ -12,9 +12,6 @@ H-1B families leaving the US. Long-term destinations: UK, Canada, and returning 
 A web app to research and compare neighborhoods. Every data point shows its source and
 date. No login is needed to see reports.
 
-Differentiator: "neighborhood twin" - match the user's current US neighborhood to
-similar areas in the destination city.
-
 ## Project goals
 1. Staff Engineer / Engineering Manager portfolio piece.
 2. System design learning: messy data, unreliable external APIs, read-heavy traffic,
@@ -25,7 +22,9 @@ Business value is not a goal for now. Revisit only if real usage appears.
 ## Scope (frozen until the L3 evidence campaign is done)
 - Cities: London (UK) first, end to end. Then Dallas-Fort Worth (US) to test the
   country-adapter design.
-- Search by postcode/ZIP. Compare by statistical area (UK LSOA/MSOA, US census tract).
+- Search by postcode/ZIP, or filter areas by factor thresholds (e.g. commute, rent,
+  crime). Results are not ranked or scored. User-weighted ranking is a later candidate.
+  Compare by statistical area (UK LSOA/MSOA, US census tract).
 - The same 6-8 factors in both cities. Show "not available" when data is missing.
 - Rentals only.
 - Rule for new features: "Does this teach or show a system design skill?"
