@@ -40,6 +40,7 @@
 - `SLO`: Service Level Objective
 - `TDPSA`: Texas Data Privacy and Security Act
 - `TfL`: Transport for London
+- `TTL`: Time To Live (how long a cached item is kept)
 - `UC`: Use Case
 - `UK`: United Kingdom
 - `US`: United States

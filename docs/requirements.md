@@ -152,6 +152,7 @@ Rushes into a lease in an area with no nursery or school place, or a long commut
   - An area has no data for a filtered factor: show it by default, marked for example "Crime data not available". Show a count of such areas per factor. A toggle "Hide areas with missing data", off by default, removes them (ADR04).
   - Office is not near a hub: user picks the nearest hub, and the time is labelled as approximate (ADR02).
   - A factor's data is stale: still filter on it, and show the "as of" date.
+  - The user does not select a filter: it is not applied, and no default value is added. The cache key leaves it out and lists filters in a fixed order (ADR03).
 - **Result:** A shortlist of areas that pass every filter, each value with its source and date.
 
 ### UC-2: Look up an area by postcode

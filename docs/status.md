@@ -11,6 +11,7 @@ Tracks pending work by phase. Move items to Done as they land.
 
 ## 2. Design
 - [ ] Area report: store a ready-made report per area, or build it on each request from stored factor values.
+- [ ] Caching strategy for search results: where the cache lives, the TTL (Time To Live), clearing the cache after each import, and caching "no areas found" as a valid response (negative caching).
 
 ## 3. Implement
 - [ ] Overture Maps: choose the confidence threshold, map the 6 amenity types to Overture categories, confirm the release frequency, and compare supermarket counts per MSOA with ONS once (ADR06).
