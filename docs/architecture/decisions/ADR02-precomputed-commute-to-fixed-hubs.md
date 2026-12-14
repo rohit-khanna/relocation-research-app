@@ -26,6 +26,21 @@ Reasons:
 - Fits the cheap always-on mode (L1).
 - Canary Wharf, the primary persona's office, would be a hub anyway.
 
+### Flow
+
+```mermaid
+flowchart LR
+    subgraph Batch["Monthly batch job"]
+        J[Job] -->|about 30,000 calls| T[TfL Journey Planner API]
+        T --> J
+        J --> S[(Commute times: area x hub)]
+    end
+    subgraph Search["While the user searches"]
+        U[User picks a hub and a time limit] --> Q[Server]
+        Q -->|lookup only, no TfL call| S
+    end
+```
+
 ## Alternatives Considered
 
 ### Isochrone per search

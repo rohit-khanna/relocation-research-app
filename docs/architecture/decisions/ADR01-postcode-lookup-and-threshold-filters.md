@@ -28,6 +28,20 @@ Reasons:
 - Filters on raw values make no judgement of their own, so the governance risk is low.
 - Both entry points read the same area-level data, so the extra cost is small.
 
+### Flow
+
+```mermaid
+flowchart LR
+    U[User] --> P[Enter postcode]
+    U --> F[Set filters]
+    P --> A[Find the statistical area]
+    A --> R[Area report]
+    F --> L[List of areas that pass, not ranked]
+    L --> R
+    D[(Area data with source and date)] --> A
+    D --> L
+```
+
 ## Alternatives Considered
 
 ### Postcode lookup only

@@ -17,6 +17,19 @@ Reasons:
 - Results can be cached and shared between users who pick the same filters.
 - Fits the cheap always-on mode (L1).
 
+### Flow
+
+```mermaid
+flowchart LR
+    B[Browser: round filter values] --> S[Server: check filters, build cache key]
+    S --> C{In cache?}
+    C -->|Hit| R[Send results]
+    C -->|Miss| D[(Database: query all areas)]
+    D --> W[Save results in cache]
+    W --> R
+    R --> B
+```
+
 ## Alternatives Considered
 
 ### Client-side filtering

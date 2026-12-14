@@ -20,6 +20,16 @@ Reasons:
 - Permissive licence: CDLA Permissive 2.0 (Apache 2.0 for Foursquare records). No share-alike rule.
 - Regular releases keep the "as of" date recent.
 
+### Flow
+
+```mermaid
+flowchart LR
+    O[New Overture release] --> D[Download London places]
+    D --> K[Keep categories in scope, including parks from ADR07]
+    K --> C[Drop low confidence places]
+    C --> S[(Store places with source and release date)]
+```
+
 ## Alternatives Considered
 
 ### OpenStreetMap
