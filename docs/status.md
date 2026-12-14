@@ -1,28 +1,28 @@
 # Status
 
-Tracks pending work on the project docs. Move items to Done as they land.
+Tracks pending work by phase. Move items to Done as they land.
 
-## Spikes
-- [ ] Overture Maps: choose the confidence threshold, map the 6 amenity types to Overture categories, confirm the release frequency, and compare supermarket counts per MSOA with ONS once (ADR06).
-- [ ] Check NHS data as an official source or check for GP surgeries, pharmacies and hospitals.
-- [ ] London data spike, follow-up: all MVP licences are confirmed. Still "(to confirm)" in the Factors table: Overture release frequency (part of the Overture spike) and flood risk details (post-MVP).
-- [ ] Later: check each factor exists per census tract in DFW.
-- [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
-
-## Open questions
-- [ ] Do Montessori and early years settings count as schools? This overlaps with the removed nursery factor.
-- [ ] Universities: which source, later.
-- [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
-
-## requirements.md sections still empty
+## 1. Requirements (now)
 - [ ] Non-functional requirements: latency, data freshness, availability, capacity
 - [ ] Governance: what data can be shown, how data is shown, data licence terms, personal data handling
-- [ ] Open questions
+- [ ] Open questions section in requirements.md
 - [ ] Remove template comments from filled sections.
+- [ ] Do Montessori and early years settings count as schools? This overlaps with the removed nursery factor.
+- [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
 
-## Post-MVP
+## 2. Design
+- Nothing yet.
+
+## 3. Implement
+- [ ] Overture Maps: choose the confidence threshold, map the 6 amenity types to Overture categories, confirm the release frequency, and compare supermarket counts per MSOA with ONS once (ADR06).
+- [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
+
+## 4. Later (post-MVP)
 - [ ] Flood risk factor: include surface water risk as well as rivers and sea?
 - [ ] Ofsted inspection outcomes for schools. Fields to show are already decided (requirements.md, Spike findings).
+- [ ] Universities: which source.
+- [ ] Check NHS data as an official source or check for GP surgeries, pharmacies and hospitals.
+- [ ] DFW: check each factor exists per census tract.
 
 ## Done
 - [x] TfL licence checked: based on OGL v2.0, stored travel times allowed, attribution and 500 calls per minute (requirements.md, Spike findings).
