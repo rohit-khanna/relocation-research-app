@@ -58,7 +58,7 @@
 - [Get Information about Schools](https://get-information-schools.service.gov.uk/): DfE register of schools, phase and location, daily, licence OGL v3.0 (site footer) (Schools).
 - [Ofsted monthly management information: school inspections and outcomes](https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes): inspection outcomes, monthly, licence OGL v3.0 (Schools).
 - [State-funded schools inspections and outcomes methodology, August 2026](https://www.gov.uk/government/statistics/state-funded-schools-inspections-and-outcomes-as-at-31-august-2026/methodology-state-funded-schools-inspections-and-outcomes-as-at-31-august-2026): renewed inspection framework, 5-point scale (Schools).
-- [ONS Price index of private rents, UK: monthly price statistics](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics): rent by local authority (Rent).
+- [ONS Price index of private rents, UK: monthly price statistics](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics): rent by local authority, licence OGL v3.0 (site footer) (Rent).
 - [ONS PIPR detailed methodology](https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/priceindexofprivaterentsdetailedmethodology): bedrooms by local authority breakdown (Rent).
 - [GLA London Rents Map](https://www.london.gov.uk/programmes-strategies/housing-and-land/improving-private-rented-sector/london-rents-map): borough-level averages from PIPR (Rent).
 - [ONS private rental market in London, April 2025 to March 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/adhocs/3389privaterentalmarketinlondonapril2025tomarch2026): ad hoc postcode district rents (Rent).
@@ -70,6 +70,7 @@
 - [ONS access to gardens and public green space](https://www.ons.gov.uk/economy/environmentalaccounts/datasets/accesstogardensandpublicgreenspaceingreatbritain): LSOA distance to parks (Parks, rejected in ADR07).
 - [OS Open Greenspace](https://www.ordnancesurvey.co.uk/products/os-open-greenspace): OGL, April and October updates (Parks, fallback in ADR07).
 - [ONS Postcode Directory (Wikipedia)](https://en.wikipedia.org/wiki/ONS_Postcode_Directory): quarterly postcode to area lookup (Postcode lookup).
+- [ONS geography licences](https://www.ons.gov.uk/methodology/geography/licences): postcode products are OGL v3.0, with OS, Royal Mail and ONS attribution lines; Northern Ireland data excluded (Postcode lookup).
 - [Postcode directory for London](https://data.london.gov.uk/dataset/postcode-directory-for-london-exp5p): ONSPD on London Datastore, quarterly (Postcode lookup).
 - [GovData Education API docs](https://docs.govdata.dev/api/education): third-party API over Ofsted and GIAS data. Not used as a source (needs a key, extra dependency). Used as a reference for the new Ofsted judgement fields (Schools).
 - [Apify UK Ofsted inspections scraper](https://apify.com/parseforge/uk-ofsted-inspections-scraper/api/openapi): unofficial paid scraper of the Ofsted site. Rejected: scraping, no stated licence (Schools).
