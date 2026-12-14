@@ -242,7 +242,7 @@ Which cities, in what order, and what "done" means for each city.
 
 #### 1. London (UK)
 - **Area covered:** Greater London (32 boroughs and the City of London), about 5,000 LSOAs.
-- **Hubs:** to decide (for example Canary Wharf, the City, King's Cross, Westminster).
+- **Hubs:** Canary Wharf, King's Cross, City (Bank), Westminster, Paddington, Stratford (ADR02).
 - **Done when:**
   - Every valid Greater London postcode opens a report (UC-2).
   - Every LSOA has a value or "not available" for every factor.

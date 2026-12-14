@@ -2,16 +2,13 @@
 
 Tracks pending work on the project docs. Move items to Done as they land.
 
-## ADR updates
-- [ ] ADR02: add the London hub list (Canary Wharf and King's Cross so far), the
-      time-of-day assumption, the routing data source and how often to recompute.
-
 ## Spikes
 - [ ] Data spike for the 8 factors in London: official source, area level, update
       frequency, licence. Rent and schools first. Results go into the Factors table.
 - [ ] Later: check each factor exists per census tract in DFW.
 
 ## Open questions
+- [ ] Check TfL API key, rate limit and licence terms on the TfL API documentation page.
 - [ ] Do Montessori and early years settings count as schools? This overlaps with
       the removed nursery factor.
 - [ ] Universities: which source, later.
@@ -31,6 +28,7 @@ Tracks pending work on the project docs. Move items to Done as they land.
       schools one category with phase, UC-1 missing data per ADR04.
 - [x] ADR01: postcode lookup and threshold filters, no ranking.
 - [x] ADR02: precomputed commute to fixed hubs.
+- [x] ADR02: 6 London hubs, weekday morning peak, TfL Journey Planner API, monthly recompute.
 - [x] ADR03: server-side filtering with rounded filter values.
 - [x] ADR04: show areas with missing data by default, marked "not available", with a hide toggle.
 - [x] vision.md scope updated for filters.

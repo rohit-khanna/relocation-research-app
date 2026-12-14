@@ -10,4 +10,4 @@
 - We are using OpenSpec spec driven development
 - Confirm the commit message before committing the code
 - Follow Conventional Commits
-- 
+- Add every external reference (web page, dataset, API) used for a decision or spike to `docs/references.md`.

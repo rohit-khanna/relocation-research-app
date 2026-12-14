@@ -15,6 +15,12 @@ For the MVP, precompute public transport travel times from each statistical area
 
 Times are measured from the centre of each area, not door to door. The time-of-day assumption is shown next to the value, like a source and date.
 
+Details for London:
+- **Hubs (6):** Canary Wharf, King's Cross, City (Bank), Westminster, Paddington, Stratford.
+- **Time of day:** weekday morning peak, arriving by 09:00.
+- **Routing source:** TfL Journey Planner API (Unified API), with a free app key for a higher rate limit. Calls run only in the batch job, never while users search.
+- **Recompute:** monthly. About 5,000 areas x 6 hubs = 30,000 API calls, roughly 1 hour at about 500 requests per minute (estimate, to check in the data spike).
+
 Reasons:
 - Fast and cacheable. No external API is called while the user searches.
 - Fits the cheap always-on mode (L1).
@@ -30,8 +36,18 @@ The user enters any office address. One routing call returns the area reachable 
 - Cons: depends on an external API at search time (rate limits, cost, outages). Each new address is a cache miss and needs a fallback.
 - Rejected because: deferred, not ruled out. It is a good later step for practising unreliable external APIs, caching and fallbacks.
 
+### Own routing engine on downloaded timetables
+
+Download TfL timetable data and OpenStreetMap, and compute travel times with an open-source routing engine (for example OpenTripPlanner).
+
+- Pros: no API calls or rate limits, can be rerun at any time.
+- Cons: much more setup and running cost. London rail timetable data is harder to get.
+- Rejected because: the TfL API is simpler and the batch job runs only once a month.
+
 ## Consequences
 
 - Users whose office is not near a hub get an approximate commute time.
-- Data volume stays small: areas x hubs, for example 5,000 x 8 = 40,000 values for London.
-- Still open: the hub list for each city, the time-of-day assumption (for example the morning peak), the routing data source, and how often to recompute.
+- Data volume stays small: 5,000 areas x 6 hubs = 30,000 values for London.
+- Commute values are at most about 1 month old, and the "as of" date is shown.
+- The batch job depends on the TfL API. If a run fails, the last good values stay in use with their date.
+- Still open: hubs, time of day and routing source for Dallas-Fort Worth.
