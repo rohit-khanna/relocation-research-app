@@ -47,7 +47,8 @@
 # References
 
 - [LSOA Atlas Greater London Authority](https://data.london.gov.uk/dataset/lsoa-atlas-2n8zy)
-- [TfL API documentation](https://tfl.gov.uk/info-for/open-data-users/api-documentation): routing source for commute times (ADR02). Key and rate limit details not yet checked on the page.
+- [TfL API documentation](https://tfl.gov.uk/info-for/open-data-users/api-documentation): routing source for commute times (ADR02). The page blocks automated fetches; licence, attribution and storage terms not yet checked.
+- [TfL API portal FAQ](https://api-portal.tfl.gov.uk/faq): register and send `app_key` on each request; free plan of 500 requests per minute; accounts with no request in a year are deleted (Commute, ADR02).
 
 ## London data spike (2026-12-14)
 
@@ -62,7 +63,7 @@
 - [ONS PIPR detailed methodology](https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/priceindexofprivaterentsdetailedmethodology): bedrooms by local authority breakdown (Rent).
 - [GLA London Rents Map](https://www.london.gov.uk/programmes-strategies/housing-and-land/improving-private-rented-sector/london-rents-map): borough-level averages from PIPR (Rent).
 - [ONS private rental market in London, April 2025 to March 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/adhocs/3389privaterentalmarketinlondonapril2025tomarch2026): ad hoc postcode district rents (Rent).
-- [LAEI 2022 on London Datastore](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): modelled NO2 and PM2.5, 20 m grid (Air quality).
+- [LAEI 2022 on London Datastore](https://data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): modelled NO2 and PM2.5, 20 m grid, licence OGL v3.0, files revised May 2026 (Air quality).
 - [Risk of Flooding from Rivers and Sea on data.gov.uk](https://www.data.gov.uk/dataset/943d2bbb-aa08-45d1-96cb-42556cd01d94/risk-of-flooding-from-rivers-and-sea2): Environment Agency, OGL (Flood risk).
 - [OpenStreetMap copyright and licence](https://www.openstreetmap.org/copyright/en.html): ODbL terms (Groceries and amenities).
 - [OSMF licence and legal FAQ](https://osmfoundation.org/wiki/Licence_and_Legal_FAQ): produced work vs derivative database (Groceries and amenities).

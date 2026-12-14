@@ -10,7 +10,7 @@ Tracks pending work on the project docs. Move items to Done as they land.
 - [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
 
 ## Open questions
-- [ ] Check TfL API key, rate limit and licence terms on the TfL API documentation page.
+- [ ] TfL transport data terms (tfl.gov.uk/corporate/terms-and-conditions/transport-data-service): check the licence, attribution wording, and whether stored travel times can be shown in a public app. Open it in a browser; it blocks automated fetches. Key and rate limit are done (500 requests per minute, `app_key`).
 - [ ] Do Montessori and early years settings count as schools? This overlaps with the removed nursery factor.
 - [ ] Universities: which source, later.
 - [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
