@@ -23,6 +23,22 @@ Reasons:
 - A missing rule then hides data instead of leaking it. A gap is visible and safe to fix.
 - It matches the vision principle "Fail closed".
 
+### Flow
+
+The check runs for each field before a response is sent.
+
+```mermaid
+flowchart TD
+    F[Field in response] --> R{Rules file for the property's jurisdiction?}
+    R -->|No| S[Use the strictest rule set]
+    R -->|Yes| A{Rule explicitly allows this field?}
+    S --> A
+    A -->|No| H[Hide the field]
+    A -->|Yes| L{Licence known?}
+    L -->|No| H
+    L -->|Yes| V[Show the field]
+```
+
 ## Alternatives Considered
 
 No other options were considered. The vision already sets fail closed as a principle.

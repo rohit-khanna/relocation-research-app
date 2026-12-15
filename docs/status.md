@@ -18,6 +18,7 @@ Do these in order.
   - [ ] Overture Maps: confirm the exact attribution text to show (GOV-13).
   - [ ] Area report: store a ready-made report per area, or build it on each request from stored factor values.
   - [ ] Caching strategy for search results: where the cache lives, the TTL (Time To Live), clearing the cache after each import, and caching "no areas found" as a valid response (negative caching).
+  - [ ] Governance check: run it before saving to the cache (faster, but every rule change must clear the cache) or after reading from it (always correct, small cost). Fail closed points to after (ADR09).
 - [ ] Design review: get the design reviewed before building.
 
 ## 3. Implement
