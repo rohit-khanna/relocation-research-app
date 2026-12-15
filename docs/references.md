@@ -4,6 +4,7 @@
 - `AI`: Artificial Intelligence
 - `API`: Application Programming Interface
 - `CDLA`: Community Data License Agreement
+- `CI`: Continuous Integration
 - `CDN`: Content Delivery Network
 - `DfE`: Department for Education (England)
 - `DFW`: Dallas-Fort Worth (US)
@@ -13,6 +14,7 @@
 - `GIAS`: Get Information about Schools (DfE register of schools)
 - `GLA`: Greater London Authority
 - `GOV`: Governance requirement (ID prefix in requirements.md)
+- `HLD`: High-Level Design
 - `ID`: Identifier
 - `IP`: Internet Protocol (IP address)
 - `KB` / `MB`: Kilobyte / Megabyte
@@ -21,6 +23,7 @@
 - `LAD`: Local Authority District
 - `LAEI`: London Atmospheric Emissions Inventory
 - `LSOA`: Lower layer Super Output Area
+- `LLD`: Low-Level Design
 - `MPS`: Metropolitan Police Service
 - `MSOA`: Middle layer Super Output Area
 - `MVP`: Minimum Viable Product

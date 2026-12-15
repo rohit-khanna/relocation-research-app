@@ -9,11 +9,19 @@ Tracks pending work by phase. Move items to Done as they land.
 - [ ] Check that a 1-bed flat is allowed for Arjun's family of 4 under UK rules.
 
 ## 2. Design
-- [ ] Overture Maps: confirm the exact attribution text to show (GOV-13).
-- [ ] Area report: store a ready-made report per area, or build it on each request from stored factor values.
-- [ ] Caching strategy for search results: where the cache lives, the TTL (Time To Live), clearing the cache after each import, and caching "no areas found" as a valid response (negative caching).
+Do these in order.
+- [ ] Tech stack: language, framework, database, cache, and L1/L3 hosting. Record as an ADR. The handoff document suggests Vercel, Supabase, Grafana and AWS.
+- [ ] HLD (High-Level Design) and architecture diagram: read path, import jobs, governance check, cache, what runs on L1 and on L3, failure modes.
+- [ ] Data model: tables and relationships.
+- [ ] API design: endpoints for search, report and compare.
+- [ ] LLD (Low-Level Design): details for each part, including:
+  - [ ] Overture Maps: confirm the exact attribution text to show (GOV-13).
+  - [ ] Area report: store a ready-made report per area, or build it on each request from stored factor values.
+  - [ ] Caching strategy for search results: where the cache lives, the TTL (Time To Live), clearing the cache after each import, and caching "no areas found" as a valid response (negative caching).
+- [ ] Design review: get the design reviewed before building.
 
 ## 3. Implement
+- [ ] Walking skeleton: deploy to L1 with CI (Continuous Integration), one test and basic metrics.
 - [ ] Overture Maps: choose the confidence threshold, map the 6 amenity types to Overture categories, confirm the release frequency, and compare supermarket counts per MSOA with ONS once (ADR06).
 - [ ] Compare Overture parks with OS Open Greenspace for a few London boroughs once (ADR07).
 
@@ -26,6 +34,8 @@ Tracks pending work by phase. Move items to Done as they land.
 - [ ] DFW: check each factor exists per census tract.
 
 ## Done
+- [x] ADR08: property jurisdiction decides display, UK GDPR for all users in the MVP.
+- [x] ADR09: fail closed governance rules.
 - [x] Governance requirements GOV-1 to GOV-20: basic model, what data can be shown, how data is shown, licence terms, personal data handling.
 - [x] Non-functional requirements NFR-1 to NFR-9: latency, data freshness, availability, capacity.
 - [x] TfL licence checked: based on OGL v2.0, stored travel times allowed, attribution and 500 calls per minute (requirements.md, Spike findings).
